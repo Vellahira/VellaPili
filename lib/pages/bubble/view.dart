@@ -1,16 +1,16 @@
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/bubble/dyn_list.dart';
-import 'package:PiliPlus/pages/article/view.dart';
-import 'package:PiliPlus/pages/bubble/controller.dart';
-import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
-import 'package:PiliPlus/utils/grid.dart';
+import 'package:vellapili/common/widgets/flutter/list_tile.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/keep_alive_wrapper.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/loading_widget/loading_widget.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart' show tabBarView;
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models_new/bubble/dyn_list.dart';
+import 'package:vellapili/pages/article/view.dart';
+import 'package:vellapili/pages/bubble/controller.dart';
+import 'package:vellapili/utils/extension/scroll_controller_ext.dart';
+import 'package:vellapili/utils/grid.dart';
 import 'package:collection/collection.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart'
@@ -57,7 +57,7 @@ class _BubblePageState extends State<BubblePage>
     Widget child = refreshIndicator(
       onRefresh: _controller.onRefresh,
       child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         controller: _controller.scrollController,
         slivers: [
           SliverPadding(

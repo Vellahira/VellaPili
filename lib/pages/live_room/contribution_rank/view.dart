@@ -1,17 +1,17 @@
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
-import 'package:PiliPlus/common/widgets/view_sliver_safe_area.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/common/live/live_contribution_rank_type.dart';
-import 'package:PiliPlus/models_new/live/live_contribution_rank/item.dart';
-import 'package:PiliPlus/pages/live_room/contribution_rank/controller.dart';
-import 'package:PiliPlus/pages/member/widget/medal_widget.dart';
-import 'package:PiliPlus/utils/color_utils.dart';
-import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/loading_widget/loading_widget.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart' show tabBarView;
+import 'package:vellapili/common/widgets/view_sliver_safe_area.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/common/live/live_contribution_rank_type.dart';
+import 'package:vellapili/models_new/live/live_contribution_rank/item.dart';
+import 'package:vellapili/pages/live_room/contribution_rank/controller.dart';
+import 'package:vellapili/pages/member/widget/medal_widget.dart';
+import 'package:vellapili/utils/color_utils.dart';
+import 'package:vellapili/utils/extension/scroll_controller_ext.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -134,7 +134,7 @@ class _ContributionRankTypeState extends State<_ContributionRankType>
         onRefresh: _controller.onRefresh,
         child: CustomScrollView(
           controller: _controller.scrollController,
-          physics: const AlwaysScrollableScrollPhysics(),
+          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           slivers: [
             ViewSliverSafeArea(
               sliver: Obx(

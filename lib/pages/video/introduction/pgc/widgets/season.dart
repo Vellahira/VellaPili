@@ -1,5 +1,5 @@
-import 'package:PiliPlus/pages/video/introduction/pgc/controller.dart';
-import 'package:PiliPlus/utils/scroll_offset_helper.dart';
+import 'package:vellapili/pages/video/introduction/pgc/controller.dart';
+import 'package:vellapili/utils/scroll_offset_helper.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SeasonPanel extends StatelessWidget {
@@ -55,7 +55,7 @@ class SeasonPanel extends StatelessWidget {
         controller: controller,
         itemCount: seasons.length,
         scrollDirection: .horizontal,
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         itemBuilder: (context, index) {
           final item = seasons[index];
           final isCurr = index == pgcController.seasonIndex;

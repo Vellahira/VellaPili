@@ -1,7 +1,7 @@
-import 'package:PiliPlus/common/widgets/button/icon_button.dart';
-import 'package:PiliPlus/http/member.dart';
-import 'package:PiliPlus/utils/extension/theme_ext.dart';
-import 'package:PiliPlus/utils/theme_utils.dart';
+import 'package:vellapili/common/widgets/button/icon_button.dart';
+import 'package:vellapili/http/member.dart';
+import 'package:vellapili/utils/extension/theme_ext.dart';
+import 'package:vellapili/utils/theme_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';

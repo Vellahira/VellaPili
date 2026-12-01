@@ -1,15 +1,15 @@
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
-import 'package:PiliPlus/common/widgets/view_safe_area.dart';
-import 'package:PiliPlus/models/common/search/search_type.dart';
-import 'package:PiliPlus/pages/search/controller.dart';
-import 'package:PiliPlus/pages/search_panel/all/view.dart';
-import 'package:PiliPlus/pages/search_panel/article/view.dart';
-import 'package:PiliPlus/pages/search_panel/live/view.dart';
-import 'package:PiliPlus/pages/search_panel/pgc/view.dart';
-import 'package:PiliPlus/pages/search_panel/user/view.dart';
-import 'package:PiliPlus/pages/search_panel/video/view.dart';
-import 'package:PiliPlus/pages/search_result/controller.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart' show tabBarView;
+import 'package:vellapili/common/widgets/view_safe_area.dart';
+import 'package:vellapili/models/common/search/search_type.dart';
+import 'package:vellapili/pages/search/controller.dart';
+import 'package:vellapili/pages/search_panel/all/view.dart';
+import 'package:vellapili/pages/search_panel/article/view.dart';
+import 'package:vellapili/pages/search_panel/live/view.dart';
+import 'package:vellapili/pages/search_panel/pgc/view.dart';
+import 'package:vellapili/pages/search_panel/user/view.dart';
+import 'package:vellapili/pages/search_panel/video/view.dart';
+import 'package:vellapili/pages/search_result/controller.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

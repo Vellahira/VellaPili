@@ -1,9 +1,9 @@
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/http/member.dart';
-import 'package:PiliPlus/models/common/member/contribute_type.dart';
-import 'package:PiliPlus/models_new/space/space_archive/data.dart';
-import 'package:PiliPlus/models_new/space/space_archive/item.dart';
-import 'package:PiliPlus/pages/common/common_list_controller.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/http/member.dart';
+import 'package:vellapili/models/common/member/contribute_type.dart';
+import 'package:vellapili/models_new/space/space_archive/data.dart';
+import 'package:vellapili/models_new/space/space_archive/item.dart';
+import 'package:vellapili/pages/common/common_list_controller.dart';
 
 class MemberComicController
     extends CommonListController<SpaceArchiveData, SpaceArchiveItem> {

@@ -1,13 +1,13 @@
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/badge.dart';
-import 'package:PiliPlus/common/widgets/image/image_save.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/models_new/space/space_fav/list.dart';
-import 'package:PiliPlus/pages/subscription_detail/view.dart';
-import 'package:PiliPlus/utils/bili_utils.dart';
-import 'package:PiliPlus/utils/num_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/badge.dart';
+import 'package:vellapili/common/widgets/image/image_save.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/models_new/space/space_fav/list.dart';
+import 'package:vellapili/pages/subscription_detail/view.dart';
+import 'package:vellapili/utils/bili_utils.dart';
+import 'package:vellapili/utils/num_utils.dart';
+import 'package:vellapili/utils/platform_utils.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

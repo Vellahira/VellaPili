@@ -1,14 +1,14 @@
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart'
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/dialog/dialog.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/loading_widget/loading_widget.dart'
     show m3eLoading;
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/fav/fav_topic/topic_item.dart';
-import 'package:PiliPlus/pages/fav/topic/controller.dart';
-import 'package:PiliPlus/utils/grid.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models_new/fav/fav_topic/topic_item.dart';
+import 'package:vellapili/pages/fav/topic/controller.dart';
+import 'package:vellapili/utils/grid.dart';
+import 'package:vellapili/utils/platform_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart'
     hide SliverGridDelegateWithMaxCrossAxisExtent;
@@ -35,7 +35,7 @@ class _FavTopicPageState extends State<FavTopicPage>
       onRefresh: _controller.onRefresh,
       child: CustomScrollView(
         controller: _controller.scrollController,
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         slivers: [
           SliverPadding(
             padding: EdgeInsets.only(

@@ -1,16 +1,16 @@
 import 'dart:convert';
 
-import 'package:PiliPlus/common/constants.dart';
-import 'package:PiliPlus/http/api.dart';
-import 'package:PiliPlus/http/init.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/login/captcha_config.dart';
-import 'package:PiliPlus/models_new/login_devices/data.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/accounts/account.dart';
-import 'package:PiliPlus/utils/app_sign.dart';
-import 'package:PiliPlus/utils/login_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/constants.dart';
+import 'package:vellapili/http/api.dart';
+import 'package:vellapili/http/init.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/login/captcha_config.dart';
+import 'package:vellapili/models_new/login_devices/data.dart';
+import 'package:vellapili/utils/accounts.dart';
+import 'package:vellapili/utils/accounts/account.dart';
+import 'package:vellapili/utils/app_sign.dart';
+import 'package:vellapili/utils/login_utils.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:encrypt/encrypt.dart';

@@ -1,13 +1,13 @@
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/common/member/search_type.dart';
-import 'package:PiliPlus/pages/dynamics/widgets/dynamic_panel.dart';
-import 'package:PiliPlus/pages/member_search/child/controller.dart';
-import 'package:PiliPlus/pages/member_search/child/widgets/search_archive_grpc.dart';
-import 'package:PiliPlus/utils/global_data.dart';
-import 'package:PiliPlus/utils/grid.dart';
-import 'package:PiliPlus/utils/waterfall.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/common/member/search_type.dart';
+import 'package:vellapili/pages/dynamics/widgets/dynamic_panel.dart';
+import 'package:vellapili/pages/member_search/child/controller.dart';
+import 'package:vellapili/pages/member_search/child/widgets/search_archive_grpc.dart';
+import 'package:vellapili/utils/global_data.dart';
+import 'package:vellapili/utils/grid.dart';
+import 'package:vellapili/utils/waterfall.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -37,7 +37,7 @@ class _MemberSearchChildPageState extends State<MemberSearchChildPage>
       onRefresh: _controller.onRefresh,
       child: CustomScrollView(
         controller: _controller.scrollController,
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         slivers: [
           SliverPadding(
             padding: EdgeInsets.only(

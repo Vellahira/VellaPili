@@ -1,4 +1,4 @@
-import 'package:PiliPlus/models_new/bubble/sort_item.dart';
+import 'package:vellapili/models_new/bubble/sort_item.dart';
 
 class SortInfo {
   bool? showSort;

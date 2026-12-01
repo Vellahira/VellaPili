@@ -1,20 +1,21 @@
 import 'dart:convert';
+import 'dart:io' show Platform;
 
-import 'package:PiliPlus/common/widgets/dialog/export_import.dart';
-import 'package:PiliPlus/common/widgets/disabled_icon.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/sliver_wrap.dart';
-import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/search/search_rcmd/data.dart';
-import 'package:PiliPlus/pages/search/controller.dart';
-import 'package:PiliPlus/pages/search/widgets/hot_keyword.dart';
-import 'package:PiliPlus/pages/search/widgets/search_text.dart';
-import 'package:PiliPlus/utils/em.dart' show Em;
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/widgets/dialog/export_import.dart';
+import 'package:vellapili/common/widgets/disabled_icon.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/sliver_wrap.dart';
+import 'package:vellapili/common/widgets/view_insets_safe_area.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models_new/search/search_rcmd/data.dart';
+import 'package:vellapili/pages/search/controller.dart';
+import 'package:vellapili/pages/search/widgets/hot_keyword.dart';
+import 'package:vellapili/pages/search/widgets/search_text.dart';
+import 'package:vellapili/utils/em.dart' show Em;
+import 'package:vellapili/utils/storage.dart';
+import 'package:vellapili/utils/storage_key.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -85,6 +86,13 @@ class _SearchPageState extends State<SearchPage> {
   }
 
   PreferredSizeWidget get _buildAppBar => AppBar(
+    // macOS 左上角让开交通灯；Windows 保持 AppBar 默认间距
+    leading: Platform.isMacOS
+        ? const Padding(
+            padding: EdgeInsets.only(left: 62),
+            child: BackButton(),
+          )
+        : null,
     shape: Border(
       bottom: BorderSide(
         color: theme.dividerColor.withValues(alpha: 0.08),

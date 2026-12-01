@@ -1,54 +1,49 @@
-import 'dart:io';
 import 'dart:math' as math;
 
-import 'package:PiliPlus/common/widgets/color_palette.dart';
-import 'package:PiliPlus/common/widgets/custom_toast.dart';
-import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
-import 'package:PiliPlus/common/widgets/emote_tooltip.dart'
+import 'package:vellapili/common/widgets/color_palette.dart';
+import 'package:vellapili/common/widgets/custom_toast.dart';
+import 'package:vellapili/common/widgets/dialog/dialog.dart';
+import 'package:vellapili/common/widgets/emote_tooltip.dart'
     show enableEmoteTooltip;
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
-import 'package:PiliPlus/common/widgets/scale_app.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart'
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/pendant_avatar.dart';
+import 'package:vellapili/common/widgets/scale_app.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart'
     show kSpringDescription;
-import 'package:PiliPlus/common/widgets/stateful_builder.dart';
-import 'package:PiliPlus/models/common/bar_hide_type.dart';
-import 'package:PiliPlus/models/common/dynamic/dynamic_badge_mode.dart';
-import 'package:PiliPlus/models/common/dynamic/up_panel_position.dart';
-import 'package:PiliPlus/models/common/home_tab_type.dart';
-import 'package:PiliPlus/models/common/member/tab_type.dart';
-import 'package:PiliPlus/models/common/mine_tab_type.dart';
-import 'package:PiliPlus/models/common/msg/msg_unread_type.dart';
-import 'package:PiliPlus/models/common/nav_bar_config.dart';
-import 'package:PiliPlus/models/common/theme/theme_color_type.dart';
-import 'package:PiliPlus/models/common/theme/theme_type.dart';
-import 'package:PiliPlus/pages/main/controller.dart';
-import 'package:PiliPlus/pages/mine/controller.dart';
-import 'package:PiliPlus/pages/setting/models/model.dart';
-import 'package:PiliPlus/pages/setting/slide_color_picker.dart';
-import 'package:PiliPlus/pages/setting/widgets/dual_slider_dialog.dart';
-import 'package:PiliPlus/pages/setting/widgets/multi_select_dialog.dart';
-import 'package:PiliPlus/pages/setting/widgets/ordered_multi_select_dialog.dart';
-import 'package:PiliPlus/pages/setting/widgets/select_dialog.dart';
-import 'package:PiliPlus/pages/setting/widgets/slider_dialog.dart';
-import 'package:PiliPlus/plugin/pl_player/utils/fullscreen.dart';
-import 'package:PiliPlus/utils/extension/file_ext.dart';
-import 'package:PiliPlus/utils/extension/get_ext.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/extension/theme_ext.dart';
-import 'package:PiliPlus/utils/global_data.dart';
-import 'package:PiliPlus/utils/path_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
-import 'package:PiliPlus/utils/theme_utils.dart';
+import 'package:vellapili/common/widgets/stateful_builder.dart';
+import 'package:vellapili/models/common/bar_hide_type.dart';
+import 'package:vellapili/models/common/dynamic/dynamic_badge_mode.dart';
+import 'package:vellapili/models/common/dynamic/up_panel_position.dart';
+import 'package:vellapili/models/common/home_tab_type.dart';
+import 'package:vellapili/models/common/member/tab_type.dart';
+import 'package:vellapili/models/common/mine_tab_type.dart';
+import 'package:vellapili/models/common/msg/msg_unread_type.dart';
+import 'package:vellapili/models/common/nav_bar_config.dart';
+import 'package:vellapili/models/common/theme/theme_color_type.dart';
+import 'package:vellapili/models/common/theme/theme_type.dart';
+import 'package:vellapili/pages/main/controller.dart';
+import 'package:vellapili/pages/mine/controller.dart';
+import 'package:vellapili/pages/setting/models/model.dart';
+import 'package:vellapili/pages/setting/slide_color_picker.dart';
+import 'package:vellapili/pages/setting/widgets/dual_slider_dialog.dart';
+import 'package:vellapili/pages/setting/widgets/multi_select_dialog.dart';
+import 'package:vellapili/pages/setting/widgets/ordered_multi_select_dialog.dart';
+import 'package:vellapili/pages/setting/widgets/select_dialog.dart';
+import 'package:vellapili/pages/setting/widgets/slider_dialog.dart';
+import 'package:vellapili/utils/extension/get_ext.dart';
+import 'package:vellapili/utils/extension/num_ext.dart';
+import 'package:vellapili/utils/extension/theme_ext.dart';
+import 'package:vellapili/utils/global_data.dart';
+import 'package:vellapili/utils/platform_utils.dart';
+import 'package:vellapili/utils/storage.dart';
+import 'package:vellapili/utils/storage_key.dart';
+import 'package:vellapili/utils/storage_pref.dart';
+import 'package:vellapili/utils/theme_utils.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart' hide StatefulBuilder;
-import 'package:path/path.dart' as path;
 
 List<SettingsModel> get styleSettings => [
   if (PlatformUtils.isDesktop) ...[
@@ -67,31 +62,6 @@ List<SettingsModel> get styleSettings => [
       needReboot: true,
     ),
   ],
-  if (Platform.isLinux) _useSSDModel(),
-  SwitchModel(
-    title: '横屏适配',
-    subtitle: '启用横屏布局与逻辑，平板、折叠屏等可开启；建议全屏方向设为【不改变当前方向】',
-    leading: const Icon(Icons.phonelink_outlined),
-    setKey: SettingBoxKey.horizontalScreen,
-    defaultVal: Pref.horizontalScreen,
-    onChanged: _onHorizontalScreenChanged,
-  ),
-  const SwitchModel(
-    title: '改用侧边栏',
-    subtitle: '开启后底栏与顶栏被替换，且相关设置失效',
-    leading: Icon(Icons.chrome_reader_mode_outlined),
-    setKey: SettingBoxKey.useSideBar,
-    defaultVal: false,
-    needReboot: true,
-  ),
-  const SwitchModel(
-    title: '隐藏侧边栏文字',
-    subtitle: '仅显示图标，减少侧边栏占用宽度',
-    leading: Icon(Icons.label_off_outlined),
-    setKey: SettingBoxKey.hideSideBarLabel,
-    defaultVal: false,
-    needReboot: true,
-  ),
   NormalModel(
     title: 'App字体设置',
     subtitle: '点击设置',
@@ -104,13 +74,6 @@ List<SettingsModel> get styleSettings => [
     leading: const Icon(Icons.zoom_in_outlined),
     onTap: _showUiScaleDialog,
   ),
-  const SwitchModel(
-    title: '首页切换页面动画',
-    leading: Icon(Icons.home_outlined),
-    setKey: SettingBoxKey.mainTabBarView,
-    defaultVal: false,
-    needReboot: true,
-  ),
   if (PlatformUtils.isDesktop)
     const SwitchModel(
       title: '首页显示刷新按钮',
@@ -119,34 +82,6 @@ List<SettingsModel> get styleSettings => [
       defaultVal: true,
       needReboot: true,
     ),
-  NormalModel(
-    title: '页面过渡动画',
-    leading: const Icon(Icons.animation),
-    getSubtitle: () => '当前：${Pref.pageTransition.name}',
-    onTap: _showTransitionDialog,
-  ),
-  const SwitchModel(
-    title: '优化平板导航栏',
-    leading: Icon(Icons.auto_fix_high),
-    setKey: SettingBoxKey.optTabletNav,
-    defaultVal: true,
-    needReboot: true,
-  ),
-  const SwitchModel(
-    title: 'MD3样式底栏',
-    subtitle: 'Material You设计规范底栏，关闭可变窄',
-    leading: Icon(Icons.design_services_outlined),
-    setKey: SettingBoxKey.enableMYBar,
-    defaultVal: true,
-    needReboot: true,
-  ),
-  const SwitchModel(
-    title: '悬浮底栏',
-    leading: Icon(MdiIcons.soundbar),
-    setKey: SettingBoxKey.floatingNavBar,
-    defaultVal: false,
-    needReboot: true,
-  ),
   SwitchModel(
     title: '显示粉丝勋章',
     leading: const Icon(MdiIcons.medalOutline),
@@ -266,22 +201,6 @@ List<SettingsModel> get styleSettings => [
     setKey: SettingBoxKey.showMemberShop,
     defaultVal: false,
     onChanged: (value) => MemberTabType.showMemberShop = value,
-  ),
-  SwitchModel(
-    title: '首页顶栏收起',
-    subtitle: '首页列表滑动时，收起顶栏',
-    leading: const Icon(Icons.vertical_align_top_outlined),
-    setKey: SettingBoxKey.hideTopBar,
-    defaultVal: PlatformUtils.isMobile,
-    needReboot: true,
-  ),
-  SwitchModel(
-    title: '首页底栏收起',
-    subtitle: '首页列表滑动时，收起底栏',
-    leading: const Icon(Icons.vertical_align_bottom_outlined),
-    setKey: SettingBoxKey.hideBottomBar,
-    defaultVal: PlatformUtils.isMobile,
-    needReboot: true,
   ),
   NormalModel(
     onTap: (context, setState) => _showQualityDialog(
@@ -427,12 +346,6 @@ List<SettingsModel> get styleSettings => [
     defaultVal: false,
     onChanged: (value) => Get.find<MainController>().directExitOnBack = value,
   ),
-  if (Platform.isAndroid)
-    NormalModel(
-      onTap: (context, setState) => Get.toNamed('/displayModeSetting'),
-      title: '屏幕帧率',
-      leading: const Icon(Icons.autofps_select_outlined),
-    ),
 ];
 
 void _showQualityDialog({
@@ -692,25 +605,6 @@ void _showSpringDialog(BuildContext context, _) {
   );
 }
 
-Future<void> _showTransitionDialog(
-  BuildContext context,
-  VoidCallback setState,
-) async {
-  final res = await showDialog<Transition>(
-    context: context,
-    builder: (context) => SelectDialog<Transition>(
-      title: '页面过渡动画',
-      value: Pref.pageTransition,
-      values: Transition.values.map((e) => (e, e.name)).toList(),
-    ),
-  );
-  if (res != null) {
-    Get.rootController.defaultTransition = res;
-    await GStorage.setting.put(SettingBoxKey.pageTransition, res.index);
-    setState();
-  }
-}
-
 Future<void> _showCardWidthDialog(
   BuildContext context,
   VoidCallback setState,
@@ -867,30 +761,6 @@ void _setThemeType(ThemeType value, VoidCallback setState) {
   setState();
 }
 
-NormalModel _useSSDModel() {
-  final file = File(path.join(appSupportDirPath, 'use_ssd'));
-  void onChanged(BuildContext context, VoidCallback setState) {
-    (file.existsSync() ? file.tryDel() : file.create()).whenComplete(setState);
-  }
-
-  return NormalModel(
-    title: '使用SSD（Server-Side Decoration）',
-    leading: const Icon(Icons.web_asset),
-    onTap: onChanged,
-    getTrailing: (theme) => Builder(
-      builder: (context) => Transform.scale(
-        scale: 0.8,
-        alignment: .centerRight,
-        child: Switch(
-          value: file.existsSync(),
-          onChanged: (_) =>
-              onChanged(context, (context as Element).markNeedsBuild),
-        ),
-      ),
-    ),
-  );
-}
-
 Widget _themeTrailing(ThemeData theme) {
   if (Pref.dynamicColor) {
     return Icon(Icons.color_lens_rounded, color: theme.colorScheme.primary);
@@ -909,14 +779,6 @@ Widget _themeTrailing(ThemeData theme) {
       showBgColor: false,
     ),
   );
-}
-
-void _onHorizontalScreenChanged(bool value) {
-  if (value) {
-    fullMode();
-  } else {
-    portraitUpMode();
-  }
 }
 
 Future<void> _showMineTabsDialog(

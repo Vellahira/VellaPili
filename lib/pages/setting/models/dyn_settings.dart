@@ -1,12 +1,12 @@
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
-import 'package:PiliPlus/models/common/dynamic/dynamics_type.dart';
-import 'package:PiliPlus/models/dynamics/result.dart'
+import 'package:vellapili/common/widgets/custom_icon.dart';
+import 'package:vellapili/models/common/dynamic/dynamics_type.dart';
+import 'package:vellapili/models/dynamics/result.dart'
     show DynamicsDataModel, ItemModulesModel;
-import 'package:PiliPlus/pages/main/controller.dart';
-import 'package:PiliPlus/pages/setting/models/model.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:vellapili/pages/main/controller.dart';
+import 'package:vellapili/pages/setting/models/model.dart';
+import 'package:vellapili/utils/storage.dart';
+import 'package:vellapili/utils/storage_key.dart';
+import 'package:vellapili/utils/storage_pref.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';

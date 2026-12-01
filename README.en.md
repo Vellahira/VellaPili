@@ -1,60 +1,47 @@
 <div align="center">
-    <img width="200" height="200" src="assets/images/logo/logo.png" alt="PiliPlus logo">
-    <h1>PiliPlus</h1>
+    <img width="120" height="120" src="assets/images/logo/logo.png">
+    <h1>VellaPili</h1>
+    <p>A third-party bilibili client, desktop first</p>
 </div>
 
-<div align="center">
+---
 
-[中文](README.md) | English
+## What is this
 
-![GitHub repo size](https://img.shields.io/github/repo-size/bggRGjQaUbCoE/PiliPlus)
-![GitHub Repo stars](https://img.shields.io/github/stars/bggRGjQaUbCoE/PiliPlus)
-![GitHub all releases](https://img.shields.io/github/downloads/bggRGjQaUbCoE/PiliPlus/total)
+VellaPili is a fork of [PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus) with the UI rebuilt for the desktop: a custom 64px rail, a split video page with a collapsible side panel, dark and light themes, and a platinum accent.
 
-</div>
+**Unofficial client.** Not affiliated with, endorsed by, or connected to bilibili. All video content belongs to its respective owners.
 
-<div align="center">
-    <p>A third-party Bilibili client built with Flutter</p>
+## What changed
 
-<img src="assets/screenshots/510shots_so.png" width="32%" alt="PiliPlus mobile screenshot" />
-<img src="assets/screenshots/174shots_so.png" width="32%" alt="PiliPlus mobile screenshot" />
-<img src="assets/screenshots/850shots_so.png" width="32%" alt="PiliPlus mobile screenshot" />
-<br/>
-<img src="assets/screenshots/main_screen.png" width="96%" alt="PiliPlus desktop screenshot" />
-<br/>
-</div>
+- Custom 64px sidebar rail with Lucide icons, hover scale, spring-back selection pill, `]`-shaped edge line
+- Video page: forced split layout on desktop, slide-out info panel (280ms, collapsed by default), rounded video card with shadow
+- Two themes: dark, and a cream light theme (`#F8F2E2` background, `#EDE2C7` for cards and nested reply boxes)
+- Accent: platinum `#E8E0CE` on dark, deep gold `#7A6224` on light
+- New open-arc app icon across all platforms
+- Upstream's version check disabled (it pointed users at a different project's releases)
 
-<br/>
+## Build
+
+Requires Flutter **3.47.9** (exact — the SDK needs patching) and VS2022 with the Desktop C++ workload.
+
+```powershell
+lib/scripts/patch.ps1 -platform windows
+flutter pub get
+flutter run -d windows
+flutter build windows --release
+```
 
 ## Download
 
-Download a build from [Releases](https://github.com/bggRGjQaUbCoE/PiliPlus/releases), or clone the repository and build it locally.
+See [Releases](https://github.com/Vellahira/VellaPili/releases).
 
-## Disclaimer
+## Credits & license
 
-PiliPlus is a personal project developed for educational purposes, intended only for learning and testing. Please delete it within 24 hours of downloading.
-All APIs used were collected from the official website. This project does not provide any cracked content.
+Based on [PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus), licensed under GPL-3.0. This project is distributed under the same license; full source is in this repository.
 
-Credit to the original project: [guozhigq/pilipala](https://github.com/guozhigq/pilipala).
-Credit to the upstream project: [orz12/PiliPalaX](https://github.com/orz12/PiliPalaX).
-This repository makes more extensive changes. Thank you to the original authors for sharing their work as open source.
-
-Thank you for using PiliPlus.
-
-## Acknowledgements
-
-- [bilibili-API-collect](https://github.com/SocialSisterYi/bilibili-API-collect)
-- [flutter_meedu_videoplayer](https://github.com/zezo357/flutter_meedu_videoplayer)
-- [media-kit](https://github.com/media-kit/media-kit)
-- [dio](https://pub.dev/packages/dio)
-- And others
-
-## Star History
-
-<a href="https://star-history.dera.page/#bggRGjQaUbCoE/PiliPlus&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=bggRGjQaUbCoE/PiliPlus&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=bggRGjQaUbCoE/PiliPlus&type=Date" />
-   <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=bggRGjQaUbCoE/PiliPlus&type=Date" />
- </picture>
-</a>
+```
+Copyright (C) 2026 VellaPili contributors
+Copyright (C) PiliPlus contributors
+Licensed under the GNU General Public License v3.0 — see LICENSE
+```

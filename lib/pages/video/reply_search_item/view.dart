@@ -1,10 +1,10 @@
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
-import 'package:PiliPlus/common/widgets/view_safe_area.dart';
-import 'package:PiliPlus/models/common/reply/reply_search_type.dart';
-import 'package:PiliPlus/pages/video/reply_search_item/child/view.dart';
-import 'package:PiliPlus/pages/video/reply_search_item/controller.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart' show tabBarView;
+import 'package:vellapili/common/widgets/view_safe_area.dart';
+import 'package:vellapili/models/common/reply/reply_search_type.dart';
+import 'package:vellapili/pages/video/reply_search_item/child/view.dart';
+import 'package:vellapili/pages/video/reply_search_item/controller.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

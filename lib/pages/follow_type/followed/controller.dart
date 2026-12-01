@@ -1,7 +1,7 @@
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/http/user.dart';
-import 'package:PiliPlus/models_new/follow/data.dart';
-import 'package:PiliPlus/pages/follow_type/controller.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/http/user.dart';
+import 'package:vellapili/models_new/follow/data.dart';
+import 'package:vellapili/pages/follow_type/controller.dart';
 
 class FollowedController extends FollowTypeController {
   @override

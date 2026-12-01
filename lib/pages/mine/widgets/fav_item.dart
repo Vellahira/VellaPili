@@ -1,7 +1,7 @@
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/models_new/fav/fav_folder/list.dart';
-import 'package:PiliPlus/utils/bili_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/models_new/fav/fav_folder/list.dart';
+import 'package:vellapili/utils/bili_utils.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

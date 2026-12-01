@@ -1,4 +1,5 @@
-import 'package:PiliPlus/utils/bili_colors.dart';
+import 'package:vellapili/common/design_tokens.dart';
+import 'package:vellapili/utils/bili_colors.dart';
 import 'package:flex_seed_scheme/flex_seed_scheme.dart';
 import 'package:material_ui/material_ui.dart'
     show ThemeData, Color, ColorScheme, Brightness, Colors;
@@ -17,7 +18,7 @@ extension ColorSchemeExt on ColorScheme {
       brightness.isLight ? BiliColors.blueLight : BiliColors.blueDark;
 
   Color get btnColor =>
-      brightness.isLight ? BiliColors.pinkLight : const Color(0xFF8F0030);
+      brightness.isLight ? Ds.textLight : const Color(0xFFFFFFFF);
 
   Color get freeColor =>
       brightness.isLight ? const Color(0xFFFF7F24) : const Color(0xFFD66011);

@@ -1,10 +1,10 @@
 import 'dart:math';
 
-import 'package:PiliPlus/models/common/search/article_search_type.dart';
-import 'package:PiliPlus/models/search/result.dart';
-import 'package:PiliPlus/pages/article/view.dart';
-import 'package:PiliPlus/pages/search/widgets/search_text.dart';
-import 'package:PiliPlus/pages/search_panel/controller.dart';
+import 'package:vellapili/models/common/search/article_search_type.dart';
+import 'package:vellapili/models/search/result.dart';
+import 'package:vellapili/pages/article/view.dart';
+import 'package:vellapili/pages/search/widgets/search_text.dart';
+import 'package:vellapili/pages/search_panel/controller.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

@@ -1,15 +1,15 @@
-import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/common/dynamic/dynamics_type.dart';
-import 'package:PiliPlus/models/common/dynamic/up_panel_position.dart';
-import 'package:PiliPlus/models/dynamics/up.dart';
-import 'package:PiliPlus/pages/common/common_page.dart';
-import 'package:PiliPlus/pages/dynamics/controller.dart';
-import 'package:PiliPlus/pages/dynamics/widgets/up_panel.dart';
-import 'package:PiliPlus/pages/dynamics_create/view.dart';
-import 'package:PiliPlus/pages/dynamics_tab/view.dart';
-import 'package:PiliPlus/pages/main/controller.dart';
-import 'package:PiliPlus/utils/extension/get_ext.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart' show tabBarView;
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/common/dynamic/dynamics_type.dart';
+import 'package:vellapili/models/common/dynamic/up_panel_position.dart';
+import 'package:vellapili/models/dynamics/up.dart';
+import 'package:vellapili/pages/common/common_page.dart';
+import 'package:vellapili/pages/dynamics/controller.dart';
+import 'package:vellapili/pages/dynamics/widgets/up_panel.dart';
+import 'package:vellapili/pages/dynamics_create/view.dart';
+import 'package:vellapili/pages/dynamics_tab/view.dart';
+import 'package:vellapili/pages/main/controller.dart';
+import 'package:vellapili/utils/extension/get_ext.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide DraggableScrollableSheet;
 

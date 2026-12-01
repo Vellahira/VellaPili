@@ -1,41 +1,41 @@
 import 'dart:math' show min;
 
-import 'package:PiliPlus/common/assets.dart';
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/button/icon_button.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/image_viewer/hero.dart';
-import 'package:PiliPlus/common/widgets/progress_bar/audio_video_progress_bar.dart';
-import 'package:PiliPlus/common/widgets/progress_bar/segment_progress_bar.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart'
+import 'package:vellapili/common/assets.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/button/icon_button.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/gesture/tap_gesture_recognizer.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/image_viewer/hero.dart';
+import 'package:vellapili/common/widgets/progress_bar/audio_video_progress_bar.dart';
+import 'package:vellapili/common/widgets/progress_bar/segment_progress_bar.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart'
     show platformClampingPhysics;
-import 'package:PiliPlus/common/widgets/selection_text.dart';
-import 'package:PiliPlus/grpc/bilibili/app/listener/v1.pb.dart';
-import 'package:PiliPlus/models/common/image_preview_type.dart';
-import 'package:PiliPlus/models/common/image_type.dart';
-import 'package:PiliPlus/pages/audio/controller.dart';
-import 'package:PiliPlus/pages/audio/volume_button.dart';
-import 'package:PiliPlus/pages/setting/models/play_settings.dart'
+import 'package:vellapili/common/widgets/selection_text.dart';
+import 'package:vellapili/grpc/bilibili/app/listener/v1.pb.dart';
+import 'package:vellapili/models/common/image_preview_type.dart';
+import 'package:vellapili/models/common/image_type.dart';
+import 'package:vellapili/pages/audio/controller.dart';
+import 'package:vellapili/pages/audio/volume_button.dart';
+import 'package:vellapili/pages/setting/models/play_settings.dart'
     show showPlayerVolumeDialog;
-import 'package:PiliPlus/pages/video/introduction/ugc/widgets/action_item.dart';
-import 'package:PiliPlus/pages/video/widgets/header_control.dart'
+import 'package:vellapili/pages/video/introduction/ugc/widgets/action_item.dart';
+import 'package:vellapili/pages/video/widgets/header_control.dart'
     show HeaderControlState;
-import 'package:PiliPlus/plugin/pl_player/models/play_repeat.dart';
-import 'package:PiliPlus/services/shutdown_timer_service.dart';
-import 'package:PiliPlus/utils/date_utils.dart';
-import 'package:PiliPlus/utils/duration_utils.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/extension/string_ext.dart';
-import 'package:PiliPlus/utils/extension/theme_ext.dart';
-import 'package:PiliPlus/utils/num_utils.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/plugin/pl_player/models/play_repeat.dart';
+import 'package:vellapili/services/shutdown_timer_service.dart';
+import 'package:vellapili/utils/date_utils.dart';
+import 'package:vellapili/utils/duration_utils.dart';
+import 'package:vellapili/utils/extension/num_ext.dart';
+import 'package:vellapili/utils/extension/string_ext.dart';
+import 'package:vellapili/utils/extension/theme_ext.dart';
+import 'package:vellapili/utils/num_utils.dart';
+import 'package:vellapili/utils/page_utils.dart';
+import 'package:vellapili/utils/platform_utils.dart';
+import 'package:vellapili/utils/storage.dart';
+import 'package:vellapili/utils/storage_key.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
@@ -215,7 +215,7 @@ class _AudioPageState extends State<AudioPage> {
             controller: scrollController,
             physics: _controller.reachStart
                 ? null
-                : const AlwaysScrollableScrollPhysics(),
+                : const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
             slivers: [
               SliverPadding(
                 padding: EdgeInsets.only(

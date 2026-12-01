@@ -1,17 +1,17 @@
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/view_safe_area.dart';
-import 'package:PiliPlus/http/login.dart';
-import 'package:PiliPlus/models/common/setting_type.dart';
-import 'package:PiliPlus/pages/about/view.dart';
-import 'package:PiliPlus/pages/login/controller.dart';
-import 'package:PiliPlus/pages/setting/common_setting.dart';
-import 'package:PiliPlus/pages/setting/widgets/multi_select_dialog.dart';
-import 'package:PiliPlus/pages/webdav/view.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/accounts/account.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/widgets/custom_icon.dart';
+import 'package:vellapili/common/widgets/flutter/list_tile.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/view_safe_area.dart';
+import 'package:vellapili/http/login.dart';
+import 'package:vellapili/models/common/setting_type.dart';
+import 'package:vellapili/pages/about/view.dart';
+import 'package:vellapili/pages/login/controller.dart';
+import 'package:vellapili/pages/setting/common_setting.dart';
+import 'package:vellapili/pages/setting/widgets/multi_select_dialog.dart';
+import 'package:vellapili/pages/webdav/view.dart';
+import 'package:vellapili/utils/accounts.dart';
+import 'package:vellapili/utils/accounts/account.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
@@ -55,12 +55,12 @@ class _SettingPageState extends State<SettingPage> {
     ),
     _SettingsModel(
       type: .videoSetting,
-      subtitle: '画质、音质、解码、缓冲、音频输出等',
+      subtitle: '画质、音质、解码、缓冲等',
       icon: Icon(Icons.video_settings_outlined),
     ),
     _SettingsModel(
       type: .playSetting,
-      subtitle: '双击/长按、全屏、后台播放、弹幕、字幕、底部进度条等',
+      subtitle: '双击、全屏、弹幕、字幕、底部进度条等',
       icon: Icon(Icons.touch_app_outlined),
     ),
     _SettingsModel(
@@ -80,12 +80,12 @@ class _SettingPageState extends State<SettingPage> {
     ),
     _SettingsModel(
       type: .styleSetting,
-      subtitle: '横屏适配（平板）、侧栏、列宽、首页、动态红点、主题、字号、图片、帧率等',
+      subtitle: '侧栏、列宽、首页、动态红点、主题、字号、图片等',
       icon: Icon(Icons.style_outlined),
     ),
     _SettingsModel(
       type: .extraSetting,
-      subtitle: '震动、搜索、收藏、ai、评论、动态、代理、更新检查等',
+      subtitle: '搜索、收藏、AI 总结、评论、动态、代理等',
       icon: Icon(Icons.extension_outlined),
     ),
     _SettingsModel(

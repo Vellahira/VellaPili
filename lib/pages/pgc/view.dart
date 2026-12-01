@@ -1,26 +1,26 @@
 import 'dart:math';
 
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/button/more_btn.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
-import 'package:PiliPlus/common/widgets/view_safe_area.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/common/fav_type.dart';
-import 'package:PiliPlus/models/common/home_tab_type.dart';
-import 'package:PiliPlus/models_new/fav/fav_pgc/list.dart';
-import 'package:PiliPlus/models_new/pgc/pgc_index_result/list.dart';
-import 'package:PiliPlus/models_new/pgc/pgc_timeline/result.dart';
-import 'package:PiliPlus/pages/pgc/controller.dart';
-import 'package:PiliPlus/pages/pgc/widgets/pgc_card_v.dart';
-import 'package:PiliPlus/pages/pgc/widgets/pgc_card_v_timeline.dart';
-import 'package:PiliPlus/pages/pgc_index/controller.dart';
-import 'package:PiliPlus/pages/pgc_index/view.dart';
-import 'package:PiliPlus/pages/pgc_index/widgets/pgc_card_v_pgc_index.dart';
-import 'package:PiliPlus/utils/grid.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/button/more_btn.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/loading_widget/loading_widget.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart' show tabBarView;
+import 'package:vellapili/common/widgets/view_safe_area.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/common/fav_type.dart';
+import 'package:vellapili/models/common/home_tab_type.dart';
+import 'package:vellapili/models_new/fav/fav_pgc/list.dart';
+import 'package:vellapili/models_new/pgc/pgc_index_result/list.dart';
+import 'package:vellapili/models_new/pgc/pgc_timeline/result.dart';
+import 'package:vellapili/pages/pgc/controller.dart';
+import 'package:vellapili/pages/pgc/widgets/pgc_card_v.dart';
+import 'package:vellapili/pages/pgc/widgets/pgc_card_v_timeline.dart';
+import 'package:vellapili/pages/pgc_index/controller.dart';
+import 'package:vellapili/pages/pgc_index/view.dart';
+import 'package:vellapili/pages/pgc_index/widgets/pgc_card_v_pgc_index.dart';
+import 'package:vellapili/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -60,7 +60,7 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
       onRefresh: controller.onRefresh,
       child: CustomScrollView(
         controller: controller.scrollController,
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         slivers: [
           _buildFollow(theme),
           if (controller.showPgcTimeline)
@@ -164,7 +164,7 @@ class _PgcPageState extends State<PgcPage> with AutomaticKeepAliveClientMixin {
                               return const SizedBox.shrink();
                             }
                             return ListView.builder(
-                              physics: const AlwaysScrollableScrollPhysics(),
+                              physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
                               scrollDirection: Axis.horizontal,
                               itemCount: episodes.length,
                               padding: EdgeInsets.zero,

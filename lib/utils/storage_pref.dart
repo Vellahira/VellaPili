@@ -1,46 +1,46 @@
 import 'dart:io';
 
-import 'package:PiliPlus/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart'
+import 'package:vellapili/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart'
     show deviceTouchSlop;
-import 'package:PiliPlus/common/widgets/pair.dart';
-import 'package:PiliPlus/http/constants.dart';
-import 'package:PiliPlus/models/common/bar_hide_type.dart';
-import 'package:PiliPlus/models/common/dynamic/dynamic_badge_mode.dart';
-import 'package:PiliPlus/models/common/dynamic/dynamics_type.dart';
-import 'package:PiliPlus/models/common/dynamic/up_panel_position.dart';
-import 'package:PiliPlus/models/common/follow_order_type.dart';
-import 'package:PiliPlus/models/common/member/tab_type.dart';
-import 'package:PiliPlus/models/common/mine_tab_type.dart';
-import 'package:PiliPlus/models/common/msg/msg_unread_type.dart';
-import 'package:PiliPlus/models/common/nav_bar_config.dart';
-import 'package:PiliPlus/models/common/rcmd_source.dart';
-import 'package:PiliPlus/models/common/reply/reply_sort_type.dart';
-import 'package:PiliPlus/models/common/sponsor_block/segment_type.dart';
-import 'package:PiliPlus/models/common/sponsor_block/skip_type.dart';
-import 'package:PiliPlus/models/common/super_chat_type.dart';
-import 'package:PiliPlus/models/common/super_resolution_type.dart';
-import 'package:PiliPlus/models/common/theme/theme_type.dart';
-import 'package:PiliPlus/models/common/video/base_quality.dart';
-import 'package:PiliPlus/models/common/video/cdn_type.dart';
-import 'package:PiliPlus/models/common/video/subtitle_pref_type.dart';
-import 'package:PiliPlus/models/common/video/video_decode_type.dart';
-import 'package:PiliPlus/models/user/danmaku_rule.dart';
-import 'package:PiliPlus/models/user/info.dart';
-import 'package:PiliPlus/pages/setting/pages/fullscreen_sc.dart'
+import 'package:vellapili/common/widgets/pair.dart';
+import 'package:vellapili/http/constants.dart';
+import 'package:vellapili/models/common/bar_hide_type.dart';
+import 'package:vellapili/models/common/dynamic/dynamic_badge_mode.dart';
+import 'package:vellapili/models/common/dynamic/dynamics_type.dart';
+import 'package:vellapili/models/common/dynamic/up_panel_position.dart';
+import 'package:vellapili/models/common/follow_order_type.dart';
+import 'package:vellapili/models/common/member/tab_type.dart';
+import 'package:vellapili/models/common/mine_tab_type.dart';
+import 'package:vellapili/models/common/msg/msg_unread_type.dart';
+import 'package:vellapili/models/common/nav_bar_config.dart';
+import 'package:vellapili/models/common/rcmd_source.dart';
+import 'package:vellapili/models/common/reply/reply_sort_type.dart';
+import 'package:vellapili/models/common/sponsor_block/segment_type.dart';
+import 'package:vellapili/models/common/sponsor_block/skip_type.dart';
+import 'package:vellapili/models/common/super_chat_type.dart';
+import 'package:vellapili/models/common/super_resolution_type.dart';
+import 'package:vellapili/models/common/theme/theme_type.dart';
+import 'package:vellapili/models/common/video/base_quality.dart';
+import 'package:vellapili/models/common/video/cdn_type.dart';
+import 'package:vellapili/models/common/video/subtitle_pref_type.dart';
+import 'package:vellapili/models/common/video/video_decode_type.dart';
+import 'package:vellapili/models/user/danmaku_rule.dart';
+import 'package:vellapili/models/user/info.dart';
+import 'package:vellapili/pages/setting/pages/fullscreen_sc.dart'
     show kFullScreenSCWidth;
-import 'package:PiliPlus/plugin/pl_player/models/audio_output_type.dart';
-import 'package:PiliPlus/plugin/pl_player/models/bottom_progress_behavior.dart';
-import 'package:PiliPlus/plugin/pl_player/models/fullscreen_mode.dart';
-import 'package:PiliPlus/plugin/pl_player/models/hwdec_type.dart';
-import 'package:PiliPlus/plugin/pl_player/models/play_repeat.dart';
-import 'package:PiliPlus/utils/device_utils.dart';
-import 'package:PiliPlus/utils/extension/iterable_ext.dart';
-import 'package:PiliPlus/utils/global_data.dart';
-import 'package:PiliPlus/utils/login_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/plugin/pl_player/models/audio_output_type.dart';
+import 'package:vellapili/plugin/pl_player/models/bottom_progress_behavior.dart';
+import 'package:vellapili/plugin/pl_player/models/fullscreen_mode.dart';
+import 'package:vellapili/plugin/pl_player/models/hwdec_type.dart';
+import 'package:vellapili/plugin/pl_player/models/play_repeat.dart';
+import 'package:vellapili/utils/device_utils.dart';
+import 'package:vellapili/utils/extension/iterable_ext.dart';
+import 'package:vellapili/utils/global_data.dart';
+import 'package:vellapili/utils/login_utils.dart';
+import 'package:vellapili/utils/platform_utils.dart';
+import 'package:vellapili/utils/storage.dart';
+import 'package:vellapili/utils/storage_key.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flex_seed_scheme/flex_seed_scheme.dart' show FlexSchemeVariant;
 import 'package:flutter/foundation.dart';
@@ -92,7 +92,8 @@ abstract final class Pref {
 
   static int get _themeTypeInt => _setting.get(
     SettingBoxKey.themeMode,
-    defaultValue: ThemeType.system.index,
+    // 默认深色：浅色主题留作可选项
+    defaultValue: ThemeType.dark.index,
   );
 
   static ThemeType get themeType => ThemeType.values[_themeTypeInt];
@@ -535,10 +536,10 @@ abstract final class Pref {
       _setting.get(SettingBoxKey.isPureBlackTheme, defaultValue: false);
 
   static bool get antiGoodsDyn =>
-      _setting.get(SettingBoxKey.antiGoodsDyn, defaultValue: false);
+      _setting.get(SettingBoxKey.antiGoodsDyn, defaultValue: true);
 
   static bool get antiGoodsReply =>
-      _setting.get(SettingBoxKey.antiGoodsReply, defaultValue: false);
+      _setting.get(SettingBoxKey.antiGoodsReply, defaultValue: true);
 
   static bool get expandDynLivePanel =>
       _setting.get(SettingBoxKey.expandDynLivePanel, defaultValue: false);
@@ -549,7 +550,7 @@ abstract final class Pref {
   );
 
   static bool get showFSActionItem =>
-      _setting.get(SettingBoxKey.showFSActionItem, defaultValue: true);
+      _setting.get(SettingBoxKey.showFSActionItem, defaultValue: false);
 
   static bool get enableShrinkVideoSize =>
       _setting.get(SettingBoxKey.enableShrinkVideoSize, defaultValue: true);
@@ -636,7 +637,7 @@ abstract final class Pref {
       _setting.get(SettingBoxKey.maxCacheSize) ?? 1 << 30;
 
   static bool get optTabletNav =>
-      _setting.get(SettingBoxKey.optTabletNav, defaultValue: true);
+      _setting.get(SettingBoxKey.optTabletNav, defaultValue: false);
 
   static bool get horizontalScreen {
     bool? horizontalScreen = _setting.get(SettingBoxKey.horizontalScreen);
@@ -686,8 +687,8 @@ abstract final class Pref {
   static bool get autoExitFullscreen =>
       _setting.get(SettingBoxKey.enableAutoExit, defaultValue: true);
 
-  static bool get autoPlayEnable =>
-      _setting.get(SettingBoxKey.autoPlayEnable, defaultValue: false);
+  /// 进详情页自动播放：已绑死，不再读设置项，永远 true
+  static bool get autoPlayEnable => true;
 
   static bool get pipNoDanmaku =>
       _setting.get(SettingBoxKey.pipNoDanmaku, defaultValue: false);
@@ -952,7 +953,7 @@ abstract final class Pref {
   }
 
   static bool get showFsScreenshotBtn =>
-      _setting.get(SettingBoxKey.showFsScreenshotBtn, defaultValue: true);
+      _setting.get(SettingBoxKey.showFsScreenshotBtn, defaultValue: false);
 
   static bool get showFsLockBtn =>
       _setting.get(SettingBoxKey.showFsLockBtn, defaultValue: true);
@@ -1005,7 +1006,7 @@ abstract final class Pref {
   static Size get windowSize {
     final List<double>? size = (_setting.get(SettingBoxKey.windowSize) as List?)
         ?.fromCast<double>();
-    return size == null ? const Size(1180.0, 720.0) : Size(size[0], size[1]);
+    return size == null ? const Size(1400.0, 1030.0) : Size(size[0], size[1]);
   }
 
   static List<double>? get windowPosition =>
@@ -1107,7 +1108,7 @@ abstract final class Pref {
       MineTabType.kDefault;
 
   static bool get blockAtOnlyReply =>
-      _setting.get(SettingBoxKey.blockAtOnlyReply, defaultValue: false);
+      _setting.get(SettingBoxKey.blockAtOnlyReply, defaultValue: true);
 
   static int? get blockReplyAtCount =>
       _setting.get(SettingBoxKey.blockReplyAtCount);

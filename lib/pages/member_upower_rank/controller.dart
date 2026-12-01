@@ -1,9 +1,9 @@
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/http/member.dart';
-import 'package:PiliPlus/models_new/upower_rank/data.dart';
-import 'package:PiliPlus/models_new/upower_rank/level_info.dart';
-import 'package:PiliPlus/models_new/upower_rank/rank_info.dart';
-import 'package:PiliPlus/pages/common/common_list_controller.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/http/member.dart';
+import 'package:vellapili/models_new/upower_rank/data.dart';
+import 'package:vellapili/models_new/upower_rank/level_info.dart';
+import 'package:vellapili/models_new/upower_rank/rank_info.dart';
+import 'package:vellapili/pages/common/common_list_controller.dart';
 import 'package:get/get.dart';
 
 class UpowerRankController

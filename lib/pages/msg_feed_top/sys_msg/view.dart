@@ -1,18 +1,18 @@
-import 'package:PiliPlus/common/skeleton/msg_feed_sys_msg_.dart';
-import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
-import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/msg/msg_sys/data.dart';
-import 'package:PiliPlus/pages/msg_feed_top/sys_msg/controller.dart';
-import 'package:PiliPlus/utils/app_scheme.dart';
-import 'package:PiliPlus/utils/id_utils.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:vellapili/common/skeleton/msg_feed_sys_msg_.dart';
+import 'package:vellapili/common/sliver_single_child_delegate.dart';
+import 'package:vellapili/common/widgets/dialog/dialog.dart';
+import 'package:vellapili/common/widgets/flutter/list_tile.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/gesture/tap_gesture_recognizer.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models_new/msg/msg_sys/data.dart';
+import 'package:vellapili/pages/msg_feed_top/sys_msg/controller.dart';
+import 'package:vellapili/utils/app_scheme.dart';
+import 'package:vellapili/utils/id_utils.dart';
+import 'package:vellapili/utils/page_utils.dart';
+import 'package:vellapili/utils/platform_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart' hide ListTile;
@@ -39,7 +39,7 @@ class _SysMsgPageState extends State<SysMsgPage> {
       body: refreshIndicator(
         onRefresh: _sysMsgController.onRefresh,
         child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
+          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           slivers: [
             SliverPadding(
               padding: EdgeInsets.only(

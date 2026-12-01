@@ -1,14 +1,14 @@
-import 'package:PiliPlus/common/widgets/avatars.dart';
-import 'package:PiliPlus/common/widgets/image/image_save.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/dynamics/result.dart';
-import 'package:PiliPlus/pages/dynamics/widgets/action_panel.dart';
-import 'package:PiliPlus/pages/dynamics/widgets/author_panel.dart';
-import 'package:PiliPlus/pages/dynamics/widgets/dyn_content.dart';
-import 'package:PiliPlus/pages/dynamics/widgets/interaction.dart';
-import 'package:PiliPlus/utils/extension/theme_ext.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:vellapili/common/widgets/avatars.dart';
+import 'package:vellapili/common/widgets/image/image_save.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/dynamics/result.dart';
+import 'package:vellapili/pages/dynamics/widgets/action_panel.dart';
+import 'package:vellapili/pages/dynamics/widgets/author_panel.dart';
+import 'package:vellapili/pages/dynamics/widgets/dyn_content.dart';
+import 'package:vellapili/pages/dynamics/widgets/interaction.dart';
+import 'package:vellapili/utils/extension/theme_ext.dart';
+import 'package:vellapili/utils/page_utils.dart';
+import 'package:vellapili/utils/platform_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DynamicPanel extends StatelessWidget {

@@ -1,16 +1,16 @@
-import 'package:PiliPlus/common/skeleton/video_card_v.dart';
-import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/member/coin_like_arc/item.dart';
-import 'package:PiliPlus/pages/member_coin_arc/widgets/item.dart';
-import 'package:PiliPlus/pages/member_like_arc/controller.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/grid.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/skeleton/video_card_v.dart';
+import 'package:vellapili/common/sliver_single_child_delegate.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models_new/member/coin_like_arc/item.dart';
+import 'package:vellapili/pages/member_coin_arc/widgets/item.dart';
+import 'package:vellapili/pages/member_like_arc/controller.dart';
+import 'package:vellapili/utils/accounts.dart';
+import 'package:vellapili/utils/grid.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -53,7 +53,7 @@ class _MemberLikeArcPageState extends State<MemberLikeArcPage> {
       body: refreshIndicator(
         onRefresh: _ctr.onRefresh,
         child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
+          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           slivers: [
             SliverPadding(
               padding: EdgeInsets.only(

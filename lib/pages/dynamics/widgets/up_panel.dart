@@ -1,14 +1,14 @@
-import 'package:PiliPlus/common/assets.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/models/common/dynamic/up_panel_position.dart';
-import 'package:PiliPlus/models/dynamics/up.dart';
-import 'package:PiliPlus/pages/dynamics/controller.dart';
-import 'package:PiliPlus/pages/live_follow/view.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/feed_back.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:vellapili/common/assets.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/models/common/dynamic/up_panel_position.dart';
+import 'package:vellapili/models/dynamics/up.dart';
+import 'package:vellapili/pages/dynamics/controller.dart';
+import 'package:vellapili/pages/live_follow/view.dart';
+import 'package:vellapili/utils/accounts.dart';
+import 'package:vellapili/utils/extension/num_ext.dart';
+import 'package:vellapili/utils/feed_back.dart';
+import 'package:vellapili/utils/page_utils.dart';
+import 'package:vellapili/utils/platform_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,7 +40,7 @@ class _UpPanelState extends State<UpPanel> {
     final liveList = upData.liveUsers?.items;
     return CustomScrollView(
       scrollDirection: isTop ? .horizontal : .vertical,
-      physics: const AlwaysScrollableScrollPhysics(),
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       controller: controller.scrollController,
       slivers: [
         SliverToBoxAdapter(
@@ -147,7 +147,8 @@ class _UpPanelState extends State<UpPanel> {
       avatar = DecoratedBox(
         decoration: const BoxDecoration(
           shape: .circle,
-          color: Color(0xFF5CB67B),
+          // 原来是品牌绿 #5CB67B，统一成 design token 的深底
+          color: Color(0xFF0A0A0C),
         ),
         child: Image.asset(
           width: 38,

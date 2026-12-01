@@ -1,14 +1,14 @@
-import 'package:PiliPlus/common/skeleton/space_opus.dart';
-import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/space/space_shop/item.dart';
-import 'package:PiliPlus/pages/member_shop/controller.dart';
-import 'package:PiliPlus/pages/member_shop/widgets/item.dart';
-import 'package:PiliPlus/utils/grid.dart';
-import 'package:PiliPlus/utils/waterfall.dart';
+import 'package:vellapili/common/skeleton/space_opus.dart';
+import 'package:vellapili/common/sliver_single_child_delegate.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models_new/space/space_shop/item.dart';
+import 'package:vellapili/pages/member_shop/controller.dart';
+import 'package:vellapili/pages/member_shop/widgets/item.dart';
+import 'package:vellapili/utils/grid.dart';
+import 'package:vellapili/utils/waterfall.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -47,7 +47,7 @@ class _MemberShopState extends State<MemberShop>
       isClampingScrollPhysics: true,
       onRefresh: _controller.onRefresh,
       child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         slivers: [
           SliverPadding(
             padding: EdgeInsets.only(

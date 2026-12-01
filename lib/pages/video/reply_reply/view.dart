@@ -1,25 +1,25 @@
-import 'package:PiliPlus/common/skeleton/video_reply.dart';
-import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/scaffold/mini_scaffold.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/simple_colored_box.dart';
-import 'package:PiliPlus/common/widgets/sliver/sliver_pinned_header.dart';
-import 'package:PiliPlus/common/widgets/view_safe_area.dart';
-import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
+import 'package:vellapili/common/skeleton/video_reply.dart';
+import 'package:vellapili/common/sliver_single_child_delegate.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/dialog/dialog.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/scaffold/mini_scaffold.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/simple_colored_box.dart';
+import 'package:vellapili/common/widgets/sliver/sliver_pinned_header.dart';
+import 'package:vellapili/common/widgets/view_safe_area.dart';
+import 'package:vellapili/grpc/bilibili/main/community/reply/v1.pb.dart'
     show ReplyInfo;
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/pages/common/reply/reply_footer_mixin.dart';
-import 'package:PiliPlus/pages/common/slide/common_slide_page.dart';
-import 'package:PiliPlus/pages/video/reply/widgets/reply_item_grpc.dart';
-import 'package:PiliPlus/pages/video/reply_reply/controller.dart';
-import 'package:PiliPlus/utils/app_scheme.dart';
-import 'package:PiliPlus/utils/extension/widget_ext.dart';
-import 'package:PiliPlus/utils/num_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/pages/common/reply/reply_footer_mixin.dart';
+import 'package:vellapili/pages/common/slide/common_slide_page.dart';
+import 'package:vellapili/pages/video/reply/widgets/reply_item_grpc.dart';
+import 'package:vellapili/pages/video/reply_reply/controller.dart';
+import 'package:vellapili/utils/app_scheme.dart';
+import 'package:vellapili/utils/extension/widget_ext.dart';
+import 'package:vellapili/utils/num_utils.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:extended_nested_scroll_view/extended_nested_scroll_view.dart';
 import 'package:fixnum/fixnum.dart' show Int64;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -193,7 +193,7 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
       child: CustomScrollView(
         key: ValueKey(scrollController.hashCode),
         controller: scrollController,
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         slivers: [
           if (!isDialogue) ...[
             if ((widget.firstFloor ?? controller.firstFloor.value)

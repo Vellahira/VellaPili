@@ -1,14 +1,14 @@
 import 'dart:io' show Platform;
 
-import 'package:PiliPlus/build_config.dart';
-import 'package:PiliPlus/common/constants.dart';
-import 'package:PiliPlus/http/api.dart';
-import 'package:PiliPlus/http/browser_ua.dart';
-import 'package:PiliPlus/http/init.dart';
-import 'package:PiliPlus/utils/accounts/account.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
+import 'package:vellapili/build_config.dart';
+import 'package:vellapili/common/constants.dart';
+import 'package:vellapili/http/api.dart';
+import 'package:vellapili/http/browser_ua.dart';
+import 'package:vellapili/http/init.dart';
+import 'package:vellapili/utils/accounts/account.dart';
+import 'package:vellapili/utils/page_utils.dart';
+import 'package:vellapili/utils/storage.dart';
+import 'package:vellapili/utils/storage_key.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
@@ -18,6 +18,11 @@ import 'package:material_ui/material_ui.dart';
 abstract final class Update {
   // 检查更新
   static Future<void> checkUpdate([bool isAuto = true]) async {
+    // VellaPili：没有自己的更新源，关掉上游检查。
+    // 原来这里查的是 VellaPili 的 GitHub release，版本号天然比 1.0.0 大，
+    // 一进应用就会弹「发现新版本 2.2.1」，还会引导去装别人的包。
+    return;
+    // ignore: dead_code
     if (kDebugMode) return;
     SmartDialog.dismiss();
     try {

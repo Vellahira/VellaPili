@@ -1,19 +1,19 @@
-import 'package:PiliPlus/common/skeleton/video_reply.dart';
-import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/scaffold/mini_scaffold.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/common/image_type.dart';
-import 'package:PiliPlus/models_new/video/video_note_list/list.dart';
-import 'package:PiliPlus/pages/article/view.dart';
-import 'package:PiliPlus/pages/common/slide/common_slide_page.dart';
-import 'package:PiliPlus/pages/video/note/controller.dart';
-import 'package:PiliPlus/pages/webview/view.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/bili_utils.dart';
-import 'package:PiliPlus/utils/extension/theme_ext.dart';
+import 'package:vellapili/common/skeleton/video_reply.dart';
+import 'package:vellapili/common/sliver_single_child_delegate.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/scaffold/mini_scaffold.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/common/image_type.dart';
+import 'package:vellapili/models_new/video/video_note_list/list.dart';
+import 'package:vellapili/pages/article/view.dart';
+import 'package:vellapili/pages/common/slide/common_slide_page.dart';
+import 'package:vellapili/pages/video/note/controller.dart';
+import 'package:vellapili/pages/webview/view.dart';
+import 'package:vellapili/utils/accounts.dart';
+import 'package:vellapili/utils/bili_utils.dart';
+import 'package:vellapili/utils/extension/theme_ext.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -113,7 +113,7 @@ class _NoteListPageState extends State<NoteListPage>
       onRefresh: _controller.onRefresh,
       child: CustomScrollView(
         key: _key,
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         slivers: [
           SliverPadding(
             padding: const .only(bottom: 100),

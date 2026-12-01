@@ -1,38 +1,40 @@
 import 'dart:io';
 
-import 'package:PiliPlus/build_config.dart';
-import 'package:PiliPlus/common/constants.dart';
-import 'package:PiliPlus/common/widgets/back_detector.dart';
-import 'package:PiliPlus/common/widgets/custom_toast.dart';
-import 'package:PiliPlus/common/widgets/route_aware_mixin.dart';
-import 'package:PiliPlus/common/widgets/scale_app.dart';
-import 'package:PiliPlus/common/widgets/scroll_behavior.dart';
-import 'package:PiliPlus/http/init.dart';
-import 'package:PiliPlus/models/common/theme/theme_color_type.dart';
-import 'package:PiliPlus/plugin/pl_player/utils/fullscreen.dart';
-import 'package:PiliPlus/router/app_pages.dart';
-import 'package:PiliPlus/services/account_service.dart';
-import 'package:PiliPlus/services/download/download_service.dart';
-import 'package:PiliPlus/services/logger.dart';
-import 'package:PiliPlus/services/service_locator.dart';
-import 'package:PiliPlus/utils/cache_manager.dart';
-import 'package:PiliPlus/utils/date_utils.dart';
-import 'package:PiliPlus/utils/desktop/calc_window_position.dart';
-import 'package:PiliPlus/utils/device_utils.dart';
-import 'package:PiliPlus/utils/extension/core_palettes_ext.dart';
-import 'package:PiliPlus/utils/extension/theme_ext.dart';
-import 'package:PiliPlus/utils/font_utils.dart';
-import 'package:PiliPlus/utils/ios/pip_helper.dart';
-import 'package:PiliPlus/utils/json_file_handler.dart';
-import 'package:PiliPlus/utils/max_screen_size.dart';
-import 'package:PiliPlus/utils/path_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/request_utils.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
-import 'package:PiliPlus/utils/theme_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/build_config.dart';
+import 'package:vellapili/common/constants.dart';
+import 'package:vellapili/common/design_scheme.dart';
+import 'package:vellapili/common/design_tokens.dart';
+import 'package:vellapili/common/widgets/back_detector.dart';
+import 'package:vellapili/common/widgets/custom_toast.dart';
+import 'package:vellapili/common/widgets/route_aware_mixin.dart';
+import 'package:vellapili/common/widgets/scale_app.dart';
+import 'package:vellapili/common/widgets/scroll_behavior.dart';
+import 'package:vellapili/http/init.dart';
+import 'package:vellapili/models/common/theme/theme_color_type.dart';
+import 'package:vellapili/plugin/pl_player/utils/fullscreen.dart';
+import 'package:vellapili/router/app_pages.dart';
+import 'package:vellapili/services/account_service.dart';
+import 'package:vellapili/services/download/download_service.dart';
+import 'package:vellapili/services/logger.dart';
+import 'package:vellapili/services/service_locator.dart';
+import 'package:vellapili/utils/cache_manager.dart';
+import 'package:vellapili/utils/date_utils.dart';
+import 'package:vellapili/utils/desktop/calc_window_position.dart';
+import 'package:vellapili/utils/device_utils.dart';
+import 'package:vellapili/utils/extension/core_palettes_ext.dart';
+import 'package:vellapili/utils/extension/theme_ext.dart';
+import 'package:vellapili/utils/font_utils.dart';
+import 'package:vellapili/utils/ios/pip_helper.dart';
+import 'package:vellapili/utils/json_file_handler.dart';
+import 'package:vellapili/utils/max_screen_size.dart';
+import 'package:vellapili/utils/path_utils.dart';
+import 'package:vellapili/utils/platform_utils.dart';
+import 'package:vellapili/utils/request_utils.dart';
+import 'package:vellapili/utils/storage.dart';
+import 'package:vellapili/utils/storage_key.dart';
+import 'package:vellapili/utils/storage_pref.dart';
+import 'package:vellapili/utils/theme_utils.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:catcher_2/catcher_2.dart';
 import 'package:collection/collection.dart';
 import 'package:dynamic_color/dynamic_color.dart' show DynamicColorPlugin;
@@ -259,7 +261,23 @@ class MyApp extends StatelessWidget {
 
   static ColorScheme? _light, _dark;
 
+  static const bool _useDesignSystem = true;
+
   static (ThemeData, ThemeData) getAllTheme() {
+    if (_useDesignSystem) {
+      return (
+        ThemeUtils.lightTheme = ThemeUtils.getThemeData(
+          colorScheme: DsScheme.light,
+          isDynamic: false,
+        ),
+        ThemeUtils.darkTheme = ThemeUtils.getThemeData(
+          isDark: true,
+          colorScheme: DsScheme.dark,
+          isDynamic: false,
+        ),
+      );
+    }
+
     final dynamicColor = _light != null && _dark != null && Pref.dynamicColor;
 
     final ColorScheme lightScheme, darkScheme;
@@ -318,7 +336,12 @@ class MyApp extends StatelessWidget {
         FlutterSmartDialog.observer,
       ],
       scrollBehavior: PlatformUtils.isDesktop
-          ? const CustomScrollBehavior()
+          ? const CustomScrollBehavior().copyWith(
+              physics: const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics(),
+              ),
+              overscroll: false,
+            )
           : null,
     );
   }

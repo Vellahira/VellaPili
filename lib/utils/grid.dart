@@ -1,13 +1,21 @@
 import 'dart:math';
 
-import 'package:PiliPlus/common/skeleton/video_card_h.dart';
-import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:vellapili/common/skeleton/video_card_h.dart';
+import 'package:vellapili/common/sliver_single_child_delegate.dart';
+import 'package:vellapili/utils/storage_pref.dart';
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 mixin GridMixin {
-  late final gridDelegate = Grid.videoCardHDelegate();
+  /// 卡片的最大宽度。子类覆盖这个值就能控制列数，
+  /// 给一个大于容器宽度的数等于强制单列。
+  double get cardMaxExtent => Grid.smallCardWidth * 2;
+
+  late final gridDelegate = SliverGridDelegateWithMaxCrossAxisExtent(
+    mainAxisSpacing: 2,
+    mainAxisExtent: 110,
+    maxCrossAxisExtent: cardMaxExtent,
+  );
 
   Widget get gridSkeleton => SliverGrid(
     gridDelegate: gridDelegate,

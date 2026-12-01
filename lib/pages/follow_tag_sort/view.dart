@@ -1,10 +1,10 @@
-import 'package:PiliPlus/common/widgets/reorder_mixin.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/http/follow.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/member/tags.dart';
-import 'package:PiliPlus/pages/follow/controller.dart';
-import 'package:PiliPlus/utils/bili_utils.dart';
+import 'package:vellapili/common/widgets/reorder_mixin.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/http/follow.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/member/tags.dart';
+import 'package:vellapili/pages/follow/controller.dart';
+import 'package:vellapili/utils/bili_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -80,7 +80,7 @@ class _FollowTagSortPageState extends State<FollowTagSortPage>
     return ReorderableListView.builder(
       onReorderItem: onReorderItem,
       proxyDecorator: proxyDecorator,
-      physics: const AlwaysScrollableScrollPhysics(),
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       padding: EdgeInsets.only(
         bottom: MediaQuery.viewPaddingOf(context).bottom + 100,
       ),

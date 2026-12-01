@@ -1,19 +1,19 @@
 import 'dart:math';
 
-import 'package:PiliPlus/common/assets.dart';
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
-import 'package:PiliPlus/common/widgets/sliver/trending_header.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/search/search_trending/list.dart';
-import 'package:PiliPlus/pages/search_trending/controller.dart';
-import 'package:PiliPlus/utils/color_utils.dart';
-import 'package:PiliPlus/utils/extension/get_ext.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/extension/size_ext.dart';
-import 'package:PiliPlus/utils/image_utils.dart';
+import 'package:vellapili/common/assets.dart';
+import 'package:vellapili/common/widgets/flutter/list_tile.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/loading_widget/loading_widget.dart';
+import 'package:vellapili/common/widgets/sliver/trending_header.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models_new/search/search_trending/list.dart';
+import 'package:vellapili/pages/search_trending/controller.dart';
+import 'package:vellapili/utils/color_utils.dart';
+import 'package:vellapili/utils/extension/get_ext.dart';
+import 'package:vellapili/utils/extension/num_ext.dart';
+import 'package:vellapili/utils/extension/size_ext.dart';
+import 'package:vellapili/utils/image_utils.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:get/get.dart';
@@ -52,7 +52,7 @@ class _SearchTrendingPageState extends State<SearchTrendingPage> {
                 child: refreshIndicator(
                   onRefresh: _controller.onRefresh,
                   child: CustomScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
+                    physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
                     slivers: [
                       TrendingHeader(
                         offset: _offset,

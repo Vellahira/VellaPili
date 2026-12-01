@@ -1,10 +1,10 @@
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/models_new/match/match_info/contest.dart';
-import 'package:PiliPlus/models_new/match/match_info/team.dart';
-import 'package:PiliPlus/pages/match_info/widgets/team_info_layout.dart';
-import 'package:PiliPlus/utils/app_scheme.dart';
-import 'package:PiliPlus/utils/date_utils.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/models_new/match/match_info/contest.dart';
+import 'package:vellapili/models_new/match/match_info/team.dart';
+import 'package:vellapili/pages/match_info/widgets/team_info_layout.dart';
+import 'package:vellapili/utils/app_scheme.dart';
+import 'package:vellapili/utils/date_utils.dart';
+import 'package:vellapili/utils/page_utils.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 

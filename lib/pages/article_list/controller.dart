@@ -1,10 +1,10 @@
-import 'package:PiliPlus/http/dynamics.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/model_owner.dart';
-import 'package:PiliPlus/models_new/article/article_list/article.dart';
-import 'package:PiliPlus/models_new/article/article_list/data.dart';
-import 'package:PiliPlus/models_new/article/article_list/list.dart';
-import 'package:PiliPlus/pages/common/common_list_controller.dart';
+import 'package:vellapili/http/dynamics.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/model_owner.dart';
+import 'package:vellapili/models_new/article/article_list/article.dart';
+import 'package:vellapili/models_new/article/article_list/data.dart';
+import 'package:vellapili/models_new/article/article_list/list.dart';
+import 'package:vellapili/pages/common/common_list_controller.dart';
 import 'package:get/get.dart';
 
 class ArticleListController

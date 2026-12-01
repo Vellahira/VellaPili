@@ -1,13 +1,13 @@
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/custom_height_widget.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart' show tabBarView;
-import 'package:PiliPlus/pages/common/common_page.dart';
-import 'package:PiliPlus/pages/home/controller.dart';
-import 'package:PiliPlus/pages/main/controller.dart';
-import 'package:PiliPlus/pages/mine/controller.dart';
-import 'package:PiliPlus/utils/extension/get_ext.dart';
-import 'package:PiliPlus/utils/feed_back.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/custom_height_widget.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart' show tabBarView;
+import 'package:vellapili/pages/common/common_page.dart';
+import 'package:vellapili/pages/home/controller.dart';
+import 'package:vellapili/pages/main/controller.dart';
+import 'package:vellapili/pages/mine/controller.dart';
+import 'package:vellapili/utils/extension/get_ext.dart';
+import 'package:vellapili/utils/feed_back.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,9 +43,9 @@ class _HomePageState extends CommonPageState<HomePage>
     Widget tabBar;
     if (_homeController.tabs.length > 1) {
       tabBar = Padding(
-        padding: const EdgeInsets.only(top: 4),
+        padding: const EdgeInsets.only(top: 8, bottom: 4),
         child: SizedBox(
-          height: 42,
+          height: 40,
           width: double.infinity,
           child: TabBar(
             controller: _homeController.tabController,
@@ -55,6 +55,15 @@ class _HomePageState extends CommonPageState<HomePage>
             dividerHeight: 0,
             splashBorderRadius: Style.mdRadius,
             tabAlignment: TabAlignment.center,
+            labelColor: _colorScheme.primary,
+            unselectedLabelColor: _colorScheme.onSurfaceVariant,
+            labelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+            unselectedLabelStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+            indicatorSize: TabBarIndicatorSize.label,
+            indicatorWeight: 2,
+            indicator: UnderlineTabIndicator(
+              borderSide: BorderSide(color: _colorScheme.onSurface, width: 2),
+            ),
             onTap: (_) {
               feedBack();
               if (!_homeController.tabController.indexIsChanging) {

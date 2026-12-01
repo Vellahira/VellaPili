@@ -1,36 +1,36 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:PiliPlus/common/widgets/badge.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/image_viewer/hero.dart';
-import 'package:PiliPlus/common/widgets/marquee.dart';
-import 'package:PiliPlus/common/widgets/scaffold/mini_scaffold.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/selection_text.dart';
-import 'package:PiliPlus/common/widgets/sliver/sliver_to_box_adapter.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/http/music.dart';
-import 'package:PiliPlus/models/common/image_preview_type.dart';
-import 'package:PiliPlus/models/common/image_type.dart';
-import 'package:PiliPlus/models_new/music/bgm_detail.dart';
-import 'package:PiliPlus/pages/common/dyn/common_dyn_page.dart';
-import 'package:PiliPlus/pages/music/controller.dart';
-import 'package:PiliPlus/pages/music/video/view.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/android/android_helper.dart';
-import 'package:PiliPlus/utils/date_utils.dart';
-import 'package:PiliPlus/utils/extension/get_ext.dart';
-import 'package:PiliPlus/utils/extension/iterable_ext.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/extension/string_ext.dart';
-import 'package:PiliPlus/utils/grid.dart';
-import 'package:PiliPlus/utils/num_utils.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/share_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/widgets/badge.dart';
+import 'package:vellapili/common/widgets/custom_icon.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/image_viewer/hero.dart';
+import 'package:vellapili/common/widgets/marquee.dart';
+import 'package:vellapili/common/widgets/scaffold/mini_scaffold.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/selection_text.dart';
+import 'package:vellapili/common/widgets/sliver/sliver_to_box_adapter.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/http/music.dart';
+import 'package:vellapili/models/common/image_preview_type.dart';
+import 'package:vellapili/models/common/image_type.dart';
+import 'package:vellapili/models_new/music/bgm_detail.dart';
+import 'package:vellapili/pages/common/dyn/common_dyn_page.dart';
+import 'package:vellapili/pages/music/controller.dart';
+import 'package:vellapili/pages/music/video/view.dart';
+import 'package:vellapili/utils/accounts.dart';
+import 'package:vellapili/utils/android/android_helper.dart';
+import 'package:vellapili/utils/date_utils.dart';
+import 'package:vellapili/utils/extension/get_ext.dart';
+import 'package:vellapili/utils/extension/iterable_ext.dart';
+import 'package:vellapili/utils/extension/num_ext.dart';
+import 'package:vellapili/utils/extension/string_ext.dart';
+import 'package:vellapili/utils/grid.dart';
+import 'package:vellapili/utils/num_utils.dart';
+import 'package:vellapili/utils/page_utils.dart';
+import 'package:vellapili/utils/share_utils.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -120,7 +120,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
           child = Padding(
             padding: EdgeInsets.symmetric(horizontal: padding),
             child: CustomScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
+              physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
               slivers: [
                 SliverToBoxWithOffsetAdapter(
                   offset: 45,
@@ -147,7 +147,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
               Expanded(
                 flex: flex,
                 child: CustomScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
+                  physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
                   slivers: [
                     SliverPadding(
                       padding: EdgeInsets.only(
@@ -177,7 +177,7 @@ class _MusicDetailPageState extends CommonDynPageState<MusicDetailPage> {
                     body: refreshIndicator(
                       onRefresh: controller.onRefresh,
                       child: CustomScrollView(
-                        physics: const AlwaysScrollableScrollPhysics(),
+                        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
                         slivers: [
                           buildReplyHeader(),
                           Obx(

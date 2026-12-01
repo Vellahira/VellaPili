@@ -1,29 +1,29 @@
 import 'dart:async';
 
-import 'package:PiliPlus/common/assets.dart';
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/flutter/list_tile.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/player_bar.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/common/mine_tab_type.dart';
-import 'package:PiliPlus/models/common/nav_bar_config.dart';
-import 'package:PiliPlus/pages/common/common_page.dart';
-import 'package:PiliPlus/pages/home/view.dart';
-import 'package:PiliPlus/pages/login/controller.dart';
-import 'package:PiliPlus/pages/main/controller.dart';
-import 'package:PiliPlus/pages/mine/controller.dart';
-import 'package:PiliPlus/pages/mine/widgets/fav_item.dart';
-import 'package:PiliPlus/pages/mine/widgets/history_item.dart';
-import 'package:PiliPlus/pages/mine/widgets/later_item.dart';
-import 'package:PiliPlus/pages/mine/widgets/sub_item.dart';
-import 'package:PiliPlus/utils/bili_utils.dart';
-import 'package:PiliPlus/utils/extension/get_ext.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/extension/theme_ext.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/storage.dart';
+import 'package:vellapili/common/assets.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/flutter/list_tile.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/player_bar.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/common/mine_tab_type.dart';
+import 'package:vellapili/models/common/nav_bar_config.dart';
+import 'package:vellapili/pages/common/common_page.dart';
+import 'package:vellapili/pages/home/view.dart';
+import 'package:vellapili/pages/login/controller.dart';
+import 'package:vellapili/pages/main/controller.dart';
+import 'package:vellapili/pages/mine/controller.dart';
+import 'package:vellapili/pages/mine/widgets/fav_item.dart';
+import 'package:vellapili/pages/mine/widgets/history_item.dart';
+import 'package:vellapili/pages/mine/widgets/later_item.dart';
+import 'package:vellapili/pages/mine/widgets/sub_item.dart';
+import 'package:vellapili/utils/bili_utils.dart';
+import 'package:vellapili/utils/extension/get_ext.dart';
+import 'package:vellapili/utils/extension/num_ext.dart';
+import 'package:vellapili/utils/extension/theme_ext.dart';
+import 'package:vellapili/utils/platform_utils.dart';
+import 'package:vellapili/utils/storage.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
@@ -91,7 +91,7 @@ class _MediaPageState extends CommonPageState<MinePage>
               child: onBuild(
                 ListView(
                   padding: const .only(bottom: 150),
-                  physics: const AlwaysScrollableScrollPhysics(),
+                  physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
                   children: [
                     _buildUserInfo(theme, secondary),
                     _buildActions(secondary),
@@ -526,7 +526,7 @@ class _MediaPageState extends CommonPageState<MinePage>
           child: ListView.separated(
             itemCount: response.length,
             controller: tabCtr.scrollController,
-            physics: const AlwaysScrollableScrollPhysics(),
+            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
             padding: const .only(left: 20, top: 10, right: 20),
             itemBuilder: (context, index) {
               if (index == response.length - 1) {

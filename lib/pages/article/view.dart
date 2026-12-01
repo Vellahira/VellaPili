@@ -1,40 +1,40 @@
 import 'dart:math';
 
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/badge.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/scaffold/mini_scaffold.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart'
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/badge.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/scaffold/mini_scaffold.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart'
     show tabBarScrollPhysics;
-import 'package:PiliPlus/common/widgets/sliver/sliver_to_box_adapter.dart';
-import 'package:PiliPlus/models/common/dynamic/article_type.dart';
-import 'package:PiliPlus/models/common/image_preview_type.dart';
-import 'package:PiliPlus/models/dynamics/article_content_model.dart' show Pic;
-import 'package:PiliPlus/models/dynamics/result.dart' show DynamicStat, Tribee;
-import 'package:PiliPlus/pages/article/controller.dart';
-import 'package:PiliPlus/pages/article/widgets/article_ops.dart';
-import 'package:PiliPlus/pages/article/widgets/html_render.dart';
-import 'package:PiliPlus/pages/article/widgets/opus_content.dart';
-import 'package:PiliPlus/common/widgets/sliver/sliver_reverse.dart';
-import 'package:PiliPlus/pages/article/widgets/sliver_to_box_adapter.dart';
-import 'package:PiliPlus/pages/common/dyn/common_dyn_page.dart';
-import 'package:PiliPlus/pages/dynamics_repost/view.dart';
-import 'package:PiliPlus/utils/app_scheme.dart';
-import 'package:PiliPlus/utils/date_utils.dart';
-import 'package:PiliPlus/utils/extension/get_ext.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
-import 'package:PiliPlus/utils/grid.dart';
-import 'package:PiliPlus/utils/image_utils.dart';
-import 'package:PiliPlus/utils/num_utils.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/reply_scheme_helper.dart';
-import 'package:PiliPlus/utils/share_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/widgets/sliver/sliver_to_box_adapter.dart';
+import 'package:vellapili/models/common/dynamic/article_type.dart';
+import 'package:vellapili/models/common/image_preview_type.dart';
+import 'package:vellapili/models/dynamics/article_content_model.dart' show Pic;
+import 'package:vellapili/models/dynamics/result.dart' show DynamicStat, Tribee;
+import 'package:vellapili/pages/article/controller.dart';
+import 'package:vellapili/pages/article/widgets/article_ops.dart';
+import 'package:vellapili/pages/article/widgets/html_render.dart';
+import 'package:vellapili/pages/article/widgets/opus_content.dart';
+import 'package:vellapili/common/widgets/sliver/sliver_reverse.dart';
+import 'package:vellapili/pages/article/widgets/sliver_to_box_adapter.dart';
+import 'package:vellapili/pages/common/dyn/common_dyn_page.dart';
+import 'package:vellapili/pages/dynamics_repost/view.dart';
+import 'package:vellapili/utils/app_scheme.dart';
+import 'package:vellapili/utils/date_utils.dart';
+import 'package:vellapili/utils/extension/get_ext.dart';
+import 'package:vellapili/utils/extension/num_ext.dart';
+import 'package:vellapili/utils/extension/scroll_controller_ext.dart';
+import 'package:vellapili/utils/grid.dart';
+import 'package:vellapili/utils/image_utils.dart';
+import 'package:vellapili/utils/num_utils.dart';
+import 'package:vellapili/utils/page_utils.dart';
+import 'package:vellapili/utils/reply_scheme_helper.dart';
+import 'package:vellapili/utils/share_utils.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -124,7 +124,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
             primary: true,
             key: _centerKey,
             center: _centerKey,
-            physics: const AlwaysScrollableScrollPhysics(),
+            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
             slivers: [
               _buildContent(
                 maxWidth - this.padding.horizontal - 2 * padding - 24,
@@ -162,7 +162,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
           child: SelectionArea(
             child: CustomScrollView(
               primary: true,
-              physics: const AlwaysScrollableScrollPhysics(),
+              physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
               slivers: [
                 SliverPadding(
                   padding: .only(
@@ -193,7 +193,7 @@ class _ArticlePageState extends CommonDynPageState<ArticlePage>
               body: refreshIndicator(
                 onRefresh: controller.onRefresh,
                 child: CustomScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
+                  physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
                   slivers: [
                     buildReplyHeader(),
                     Obx(() => replyList(controller.loadingState.value)),

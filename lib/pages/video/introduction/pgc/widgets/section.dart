@@ -1,19 +1,19 @@
 import 'dart:async' show StreamSubscription;
 
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/badge.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/models_new/pgc/pgc_info_model/episode.dart';
-import 'package:PiliPlus/models_new/pgc/pgc_info_model/section.dart';
-import 'package:PiliPlus/models_new/video/video_detail/episode.dart'
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/badge.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/models_new/pgc/pgc_info_model/episode.dart';
+import 'package:vellapili/models_new/pgc/pgc_info_model/section.dart';
+import 'package:vellapili/models_new/video/video_detail/episode.dart'
     hide EpisodeItem;
-import 'package:PiliPlus/pages/video/introduction/pgc/controller.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/app_scheme.dart';
-import 'package:PiliPlus/utils/duration_utils.dart';
-import 'package:PiliPlus/utils/extension/iterable_ext.dart';
-import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
-import 'package:PiliPlus/utils/scroll_offset_helper.dart';
+import 'package:vellapili/pages/video/introduction/pgc/controller.dart';
+import 'package:vellapili/utils/accounts.dart';
+import 'package:vellapili/utils/app_scheme.dart';
+import 'package:vellapili/utils/duration_utils.dart';
+import 'package:vellapili/utils/extension/iterable_ext.dart';
+import 'package:vellapili/utils/extension/scroll_controller_ext.dart';
+import 'package:vellapili/utils/scroll_offset_helper.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:super_sliver_list/super_sliver_list.dart';
@@ -193,7 +193,7 @@ class _SectionPanelState extends State<SectionPanel> {
           child: CustomScrollView(
             scrollDirection: .horizontal,
             controller: _sectionScrollController,
-            physics: const AlwaysScrollableScrollPhysics(),
+            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
             slivers: [
               SliverPadding(
                 padding: const .only(right: 50),
@@ -214,7 +214,7 @@ class _SectionPanelState extends State<SectionPanel> {
             scrollDirection: .horizontal,
             controller: _scrollController,
             itemCount: _episodes.length,
-            physics: const AlwaysScrollableScrollPhysics(),
+            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
             itemBuilder: (context, index) =>
                 SizedBox(width: _itemExtent, child: _buildItem(index)),
             separatorBuilder: (context, index) => const SizedBox(width: 10),

@@ -1,9 +1,10 @@
-import 'dart:io' show Platform;
+import 'dart:io' show Platform, File, Directory;
 
-import 'package:PiliPlus/common/assets.dart';
-import 'package:PiliPlus/common/constants.dart';
-import 'package:PiliPlus/utils/desktop/window_controller.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
+import 'package:vellapili/common/assets.dart';
+import 'package:vellapili/common/constants.dart';
+import 'package:vellapili/utils/desktop/window_controller.dart';
+import 'package:vellapili/utils/storage_pref.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:tray_manager/tray_manager.dart' as tray_manager show Image;
 import 'package:tray_manager/tray_manager.dart';
 
@@ -20,7 +21,26 @@ class TrayController {
 
   final bool showTrayIcon = Pref.showTrayIcon;
 
-  void init() {
+  /// Windows 的托盘图标走「资源 → 临时 ico 文件 → Shell_NotifyIcon」。
+  /// tray_manager 自己写的是固定文件名，文件已存在就不重写，
+  /// 结果换了图标也一直加载旧的。这里按内容哈希命名，图标一变就是新文件。
+  Future<tray_manager.Image?> _windowsIcon() async {
+    final data = await rootBundle.load(Assets.logoIco);
+    final bytes = data.buffer.asUint8List();
+    var hash = 0x811c9dc5;
+    for (final b in bytes) {
+      hash = ((hash ^ b) * 0x01000193) & 0xFFFFFFFF;
+    }
+    final file = File(
+      '${Directory.systemTemp.path}/vellapili_tray_${hash.toRadixString(16)}.ico',
+    );
+    if (!file.existsSync()) {
+      await file.writeAsBytes(bytes, flush: true);
+    }
+    return tray_manager.Image.fromFile(file.path);
+  }
+
+  Future<void> init() async {
     if (!showTrayIcon) return;
 
     assert(_trayIcon == null);
@@ -30,9 +50,9 @@ class TrayController {
 
     _trayIcon = trayIcon;
     _trayListenerId = trayIcon.addListener(_trayListener);
-    _icon = ImageAsset.fromAsset(
-      Platform.isWindows ? Assets.logoIco : Assets.logoLarge,
-    );
+    _icon = Platform.isWindows
+        ? await _windowsIcon()
+        : ImageAsset.fromAsset(Assets.logoLarge);
     trayIcon
       ..icon = _icon
       ..setTooltip(Constants.appName);

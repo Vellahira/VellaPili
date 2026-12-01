@@ -1,18 +1,18 @@
-import 'package:PiliPlus/common/skeleton/space_opus.dart';
-import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/grpc/bilibili/app/dynamic/v2.pb.dart'
+import 'package:vellapili/common/skeleton/space_opus.dart';
+import 'package:vellapili/common/sliver_single_child_delegate.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/grpc/bilibili/app/dynamic/v2.pb.dart'
     show OpusFlowItem;
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/pages/common/fab_mixin.dart';
-import 'package:PiliPlus/pages/member_opus/controller.dart';
-import 'package:PiliPlus/pages/member_opus/widgets/collection_item.dart';
-import 'package:PiliPlus/pages/member_opus/widgets/space_opus_item_grpc.dart';
-import 'package:PiliPlus/utils/grid.dart';
-import 'package:PiliPlus/utils/waterfall.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/pages/common/fab_mixin.dart';
+import 'package:vellapili/pages/member_opus/controller.dart';
+import 'package:vellapili/pages/member_opus/widgets/collection_item.dart';
+import 'package:vellapili/pages/member_opus/widgets/space_opus_item_grpc.dart';
+import 'package:vellapili/utils/grid.dart';
+import 'package:vellapili/utils/waterfall.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -70,7 +70,7 @@ class _MemberOpusState extends State<MemberOpus>
         onRefresh: _controller.onRefresh,
         child: fabAnimWrapper(
           child: CustomScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
+            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
             slivers: [
               SliverPadding(
                 padding: EdgeInsets.only(

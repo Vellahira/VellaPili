@@ -1,17 +1,17 @@
-import 'package:PiliPlus/common/widgets/badge.dart';
-import 'package:PiliPlus/models/common/video/base_quality.dart';
-import 'package:PiliPlus/models/common/video/video_type.dart';
-import 'package:PiliPlus/models/video/play/url.dart' show Volume;
-import 'package:PiliPlus/models_new/download/download_info.dart';
-import 'package:PiliPlus/models_new/sponsor_block/segment_item.dart';
-import 'package:PiliPlus/models_new/video/video_play_info/subtitle.dart';
-import 'package:PiliPlus/models_new/video/video_play_info/view_point.dart';
-import 'package:PiliPlus/pages/common/multi_select/base.dart'
+import 'package:vellapili/common/widgets/badge.dart';
+import 'package:vellapili/models/common/video/base_quality.dart';
+import 'package:vellapili/models/common/video/video_type.dart';
+import 'package:vellapili/models/video/play/url.dart' show Volume;
+import 'package:vellapili/models_new/download/download_info.dart';
+import 'package:vellapili/models_new/sponsor_block/segment_item.dart';
+import 'package:vellapili/models_new/video/video_play_info/subtitle.dart';
+import 'package:vellapili/models_new/video/video_play_info/view_point.dart';
+import 'package:vellapili/pages/common/multi_select/base.dart'
     show MultiSelectData;
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/path_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/utils/page_utils.dart';
+import 'package:vellapili/utils/path_utils.dart';
+import 'package:vellapili/utils/platform_utils.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:get/route_manager.dart';
 import 'package:material_ui/material_ui.dart';
 

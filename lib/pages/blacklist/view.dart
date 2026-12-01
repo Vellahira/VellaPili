@@ -1,22 +1,22 @@
-import 'package:PiliPlus/common/skeleton/msg_feed_top.dart';
-import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
-import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
-import 'package:PiliPlus/common/widgets/dialog/export_import.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart';
-import 'package:PiliPlus/common/widgets/sliver_wrap.dart';
-import 'package:PiliPlus/common/widgets/view_sliver_safe_area.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/common/enum_with_label.dart';
-import 'package:PiliPlus/models/common/image_type.dart';
-import 'package:PiliPlus/models_new/blacklist/list.dart';
-import 'package:PiliPlus/pages/blacklist/controller.dart';
-import 'package:PiliPlus/pages/search/widgets/search_text.dart';
-import 'package:PiliPlus/utils/date_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/skeleton/msg_feed_top.dart';
+import 'package:vellapili/common/sliver_single_child_delegate.dart';
+import 'package:vellapili/common/widgets/dialog/dialog.dart';
+import 'package:vellapili/common/widgets/dialog/export_import.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart';
+import 'package:vellapili/common/widgets/sliver_wrap.dart';
+import 'package:vellapili/common/widgets/view_sliver_safe_area.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/common/enum_with_label.dart';
+import 'package:vellapili/models/common/image_type.dart';
+import 'package:vellapili/models_new/blacklist/list.dart';
+import 'package:vellapili/pages/blacklist/controller.dart';
+import 'package:vellapili/pages/search/widgets/search_text.dart';
+import 'package:vellapili/utils/date_utils.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
@@ -100,7 +100,7 @@ class _BlackListPageState extends State<BlackListPage>
       onRefresh: _blackListController.onRefresh,
       child: CustomScrollView(
         key: const PageStorageKey(_BlockType.online),
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         slivers: [
           ViewSliverSafeArea(
             sliver: Obx(
@@ -191,7 +191,7 @@ class _BlackListPageState extends State<BlackListPage>
       ),
       body: CustomScrollView(
         key: const PageStorageKey(_BlockType.local),
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         slivers: [
           ViewSliverSafeArea(
             bottom: 180,

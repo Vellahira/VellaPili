@@ -1,15 +1,15 @@
 import 'dart:math';
 
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/button/icon_button.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/progress_bar/segment_progress_bar.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/pages/common/slide/common_slide_page.dart';
-import 'package:PiliPlus/pages/video/controller.dart';
-import 'package:PiliPlus/plugin/pl_player/controller.dart';
-import 'package:PiliPlus/utils/duration_utils.dart';
-import 'package:PiliPlus/utils/scroll_offset_helper.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/button/icon_button.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/progress_bar/segment_progress_bar.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/pages/common/slide/common_slide_page.dart';
+import 'package:vellapili/pages/video/controller.dart';
+import 'package:vellapili/plugin/pl_player/controller.dart';
+import 'package:vellapili/utils/duration_utils.dart';
+import 'package:vellapili/utils/scroll_offset_helper.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -115,7 +115,7 @@ class _ViewPointsPageState extends State<ViewPointsPage>
   Widget buildList() {
     return CustomScrollView(
       controller: scrollController,
-      physics: const AlwaysScrollableScrollPhysics(),
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       slivers: [
         SliverPadding(
           padding: EdgeInsets.only(

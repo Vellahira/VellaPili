@@ -1,10 +1,10 @@
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/space/space_cheese/item.dart';
-import 'package:PiliPlus/pages/member_cheese/controller.dart';
-import 'package:PiliPlus/pages/member_cheese/widgets/item.dart';
-import 'package:PiliPlus/utils/grid.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models_new/space/space_cheese/item.dart';
+import 'package:vellapili/pages/member_cheese/controller.dart';
+import 'package:vellapili/pages/member_cheese/widgets/item.dart';
+import 'package:vellapili/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -42,7 +42,7 @@ class _MemberCheeseState extends State<MemberCheese>
       isClampingScrollPhysics: true,
       onRefresh: _controller.onRefresh,
       child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         slivers: [
           SliverPadding(
             padding: EdgeInsets.only(

@@ -1,13 +1,13 @@
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/selection_text.dart';
-import 'package:PiliPlus/http/dynamics.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/dynamics/result.dart';
-import 'package:PiliPlus/pages/dynamics/widgets/vote.dart';
-import 'package:PiliPlus/utils/app_scheme.dart';
-import 'package:PiliPlus/utils/num_utils.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/gesture/tap_gesture_recognizer.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/selection_text.dart';
+import 'package:vellapili/http/dynamics.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/dynamics/result.dart';
+import 'package:vellapili/pages/dynamics/widgets/vote.dart';
+import 'package:vellapili/utils/app_scheme.dart';
+import 'package:vellapili/utils/num_utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

@@ -1,16 +1,16 @@
 import 'dart:convert';
 
-import 'package:PiliPlus/build_config.dart';
-import 'package:PiliPlus/common/constants.dart';
-import 'package:PiliPlus/http/init.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/http/sponsor_block_api.dart';
-import 'package:PiliPlus/models/common/sponsor_block/post_segment_model.dart';
-import 'package:PiliPlus/models/common/sponsor_block/segment_type.dart';
-import 'package:PiliPlus/models_new/sponsor_block/segment_item.dart';
-import 'package:PiliPlus/models_new/sponsor_block/user_info.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/build_config.dart';
+import 'package:vellapili/common/constants.dart';
+import 'package:vellapili/http/init.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/http/sponsor_block_api.dart';
+import 'package:vellapili/models/common/sponsor_block/post_segment_model.dart';
+import 'package:vellapili/models/common/sponsor_block/segment_type.dart';
+import 'package:vellapili/models_new/sponsor_block/segment_item.dart';
+import 'package:vellapili/models_new/sponsor_block/user_info.dart';
+import 'package:vellapili/utils/storage_pref.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 

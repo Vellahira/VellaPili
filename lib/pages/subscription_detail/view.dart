@@ -1,16 +1,16 @@
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/sub/sub/list.dart';
-import 'package:PiliPlus/models_new/sub/sub_detail/data.dart';
-import 'package:PiliPlus/models_new/sub/sub_detail/media.dart';
-import 'package:PiliPlus/pages/common/page_order/page_order_btn_mixin.dart';
-import 'package:PiliPlus/pages/subscription_detail/controller.dart';
-import 'package:PiliPlus/pages/subscription_detail/widget/sub_video_card.dart';
-import 'package:PiliPlus/utils/grid.dart';
-import 'package:PiliPlus/utils/num_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models_new/sub/sub/list.dart';
+import 'package:vellapili/models_new/sub/sub_detail/data.dart';
+import 'package:vellapili/models_new/sub/sub_detail/media.dart';
+import 'package:vellapili/pages/common/page_order/page_order_btn_mixin.dart';
+import 'package:vellapili/pages/subscription_detail/controller.dart';
+import 'package:vellapili/pages/subscription_detail/widget/sub_video_card.dart';
+import 'package:vellapili/utils/grid.dart';
+import 'package:vellapili/utils/num_utils.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -62,7 +62,7 @@ class _SubDetailPageState extends State<SubDetailPage>
         onRefresh: controller.onRefresh,
         child: CustomScrollView(
           controller: controller.scrollController,
-          physics: const AlwaysScrollableScrollPhysics(),
+          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           slivers: [
             _appBar(theme, padding),
             SliverPadding(

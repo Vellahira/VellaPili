@@ -1,20 +1,20 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
-import 'package:PiliPlus/common/widgets/route_aware_mixin.dart'
+import 'package:vellapili/common/widgets/route_aware_mixin.dart'
     show routeObserver;
-import 'package:PiliPlus/common/widgets/selection_text.dart';
-import 'package:PiliPlus/http/browser_ua.dart';
-import 'package:PiliPlus/main.dart' show webViewEnvironment;
-import 'package:PiliPlus/models/common/webview_menu_type.dart';
-import 'package:PiliPlus/plugin/linux_webview.dart';
-import 'package:PiliPlus/utils/app_scheme.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/extension/string_ext.dart';
-import 'package:PiliPlus/utils/linux_cookie_manager.dart';
-import 'package:PiliPlus/utils/login_utils.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/widgets/selection_text.dart';
+import 'package:vellapili/http/browser_ua.dart';
+import 'package:vellapili/main.dart' show webViewEnvironment;
+import 'package:vellapili/models/common/webview_menu_type.dart';
+import 'package:vellapili/plugin/linux_webview.dart';
+import 'package:vellapili/utils/app_scheme.dart';
+import 'package:vellapili/utils/extension/num_ext.dart';
+import 'package:vellapili/utils/extension/string_ext.dart';
+import 'package:vellapili/utils/linux_cookie_manager.dart';
+import 'package:vellapili/utils/login_utils.dart';
+import 'package:vellapili/utils/page_utils.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -216,12 +216,12 @@ class _WebviewPageState extends State<WebviewPage> with RouteAware {
 document.addEventListener('click', function(e) {
   var finishBtn = e.target && e.target.closest ? e.target.closest('.finish-btn') : null;
   if (finishBtn) {
-    window.PiliPlus.postMessage('finishButtonClicked');
+    window.VellaPili.postMessage('finishButtonClicked');
     return;
   }
   var infoBar = e.target && e.target.closest ? e.target.closest('.info-bar') : null;
   if (infoBar) {
-    window.PiliPlus.postMessage('infoBarClicked');
+    window.VellaPili.postMessage('infoBarClicked');
     return;
   }
 }, true);
@@ -562,7 +562,7 @@ class _LinuxContextMenuButton extends StatefulWidget {
 
 class _LinuxContextMenuButtonState extends State<_LinuxContextMenuButton> {
   static const _channel = MethodChannel(
-    'com.example.piliplus/linux_context_menu',
+    'com.example.vellapili/linux_context_menu',
   );
   static int _nextRequestId = 0;
   int? _requestId;

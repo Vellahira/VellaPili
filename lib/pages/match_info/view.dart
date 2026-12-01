@@ -1,16 +1,16 @@
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/view_safe_area.dart';
-import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/view_safe_area.dart';
+import 'package:vellapili/grpc/bilibili/main/community/reply/v1.pb.dart'
     show ReplyInfo;
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/match/match_info/contest.dart';
-import 'package:PiliPlus/pages/common/dyn/common_dyn_page.dart';
-import 'package:PiliPlus/pages/match_info/controller.dart';
-import 'package:PiliPlus/pages/match_info/widgets/match_info_item.dart';
-import 'package:PiliPlus/pages/video/reply_reply/view.dart';
-import 'package:PiliPlus/utils/extension/get_ext.dart';
-import 'package:PiliPlus/utils/extension/widget_ext.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models_new/match/match_info/contest.dart';
+import 'package:vellapili/pages/common/dyn/common_dyn_page.dart';
+import 'package:vellapili/pages/match_info/controller.dart';
+import 'package:vellapili/pages/match_info/widgets/match_info_item.dart';
+import 'package:vellapili/pages/video/reply_reply/view.dart';
+import 'package:vellapili/utils/extension/get_ext.dart';
+import 'package:vellapili/utils/extension/widget_ext.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -40,7 +40,7 @@ class _MatchInfoPageState extends CommonDynPageState<MatchInfoPage> {
           child: refreshIndicator(
             onRefresh: controller.onRefresh,
             child: CustomScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
+              physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
               slivers: [
                 Obx(() => _buildInfo(controller.infoState.value)),
                 buildReplyHeader(),

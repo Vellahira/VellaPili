@@ -1,35 +1,31 @@
 import 'dart:io' show Platform, Directory;
 
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
-import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart'
+import 'package:vellapili/common/widgets/custom_icon.dart';
+import 'package:vellapili/common/widgets/dialog/simple_dialog_option.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart'
     show RefreshIndicator, displacement, refreshDragExtent;
-import 'package:PiliPlus/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart'
+import 'package:vellapili/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart'
     show deviceTouchSlop, touchSlopH;
-import 'package:PiliPlus/common/widgets/image_grid/image_grid_view.dart'
+import 'package:vellapili/common/widgets/image_grid/image_grid_view.dart'
     show ImageGridView, ImageModel;
-import 'package:PiliPlus/http/fav.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/common/sponsor_block/skip_type.dart';
-import 'package:PiliPlus/pages/common/slide/common_slide_page.dart';
-import 'package:PiliPlus/pages/home/controller.dart';
-import 'package:PiliPlus/pages/setting/models/model.dart';
-import 'package:PiliPlus/pages/setting/widgets/slider_dialog.dart';
-import 'package:PiliPlus/services/download/download_service.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/android/bindings.g.dart';
-import 'package:PiliPlus/utils/desktop/window_controller.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/feed_back.dart';
-import 'package:PiliPlus/utils/filtering_text.dart';
-import 'package:PiliPlus/utils/image_utils.dart';
-import 'package:PiliPlus/utils/path_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
-import 'package:PiliPlus/utils/update.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/http/fav.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/common/sponsor_block/skip_type.dart';
+import 'package:vellapili/pages/home/controller.dart';
+import 'package:vellapili/pages/setting/models/model.dart';
+import 'package:vellapili/pages/setting/widgets/slider_dialog.dart';
+import 'package:vellapili/services/download/download_service.dart';
+import 'package:vellapili/utils/accounts.dart';
+import 'package:vellapili/utils/desktop/window_controller.dart';
+import 'package:vellapili/utils/extension/num_ext.dart';
+import 'package:vellapili/utils/filtering_text.dart';
+import 'package:vellapili/utils/image_utils.dart';
+import 'package:vellapili/utils/path_utils.dart';
+import 'package:vellapili/utils/platform_utils.dart';
+import 'package:vellapili/utils/storage.dart';
+import 'package:vellapili/utils/storage_key.dart';
+import 'package:vellapili/utils/storage_pref.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -53,14 +49,6 @@ List<SettingsModel> get extraSettings => [
       onTap: _showDownPathDialog,
     ),
   ] else if (Platform.isAndroid)
-    SwitchModel(
-      title: '允许三方APP访问私有存储',
-      subtitle: '允许三方APP（例如MT管理器）通过访问外部存储的方式访问私有存储下的文件',
-      leading: const Icon(Icons.storage),
-      setKey: SettingBoxKey.enableDocProvider,
-      defaultVal: Pref.enableDocProvider,
-      onChanged: AndroidHelper.updateDocProvider,
-    ),
   SplitModel(
     normalModel: const NormalModel.split(
       title: '空降助手',
@@ -136,13 +124,6 @@ List<SettingsModel> get extraSettings => [
     defaultVal: true,
     onChanged: (value) => ImageModel.enableLivePhoto = value,
   ),
-  SwitchModel(
-    title: '侧滑关闭二级页面',
-    leading: const Icon(CustomIcons.touch_app_rotate_270),
-    setKey: SettingBoxKey.slideDismissReplyPage,
-    defaultVal: Platform.isIOS,
-    onChanged: (value) => CommonSlideMixin.slideDismissReplyPage = value,
-  ),
   const SwitchModel(
     title: '展示追番时间表',
     leading: Icon(MdiIcons.chartTimelineVariantShimmer),
@@ -164,16 +145,6 @@ List<SettingsModel> get extraSettings => [
     setKey: SettingBoxKey.enableImgMenu,
     defaultVal: false,
     onChanged: (value) => ImageGridView.enableImgMenu = value,
-  ),
-  SwitchModel(
-    setKey: SettingBoxKey.feedBackEnable,
-    onChanged: (value) {
-      enableFeedback = value;
-      feedBack();
-    },
-    leading: const Icon(Icons.vibration_outlined),
-    title: '震动反馈',
-    subtitle: '请确定手机设置中已开启震动反馈',
   ),
   const SwitchModel(
     title: '大家都在搜',
@@ -264,18 +235,6 @@ List<SettingsModel> get extraSettings => [
     getSubtitle: () => '当前最大缓存大小: 「${Pref.maxCacheSize.formatSize}」',
     leading: const Icon(Icons.delete_outlined),
     onTap: _showCacheDialog,
-  ),
-  SwitchModel(
-    title: '检查更新',
-    subtitle: '每次启动时检查是否需要更新',
-    leading: const Icon(Icons.system_update_alt),
-    setKey: SettingBoxKey.autoUpdate,
-    defaultVal: true,
-    onChanged: (val) {
-      if (val) {
-        Update.checkUpdate(false);
-      }
-    },
   ),
 ];
 

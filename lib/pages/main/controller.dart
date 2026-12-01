@@ -1,25 +1,25 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:PiliPlus/common/widgets/view_safe_area.dart';
-import 'package:PiliPlus/grpc/dyn.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/http/msg.dart';
-import 'package:PiliPlus/models/common/dynamic/dynamic_badge_mode.dart';
-import 'package:PiliPlus/models/common/home_tab_type.dart';
-import 'package:PiliPlus/models/common/msg/msg_unread_type.dart';
-import 'package:PiliPlus/models/common/nav_bar_config.dart';
-import 'package:PiliPlus/pages/dynamics/controller.dart';
-import 'package:PiliPlus/pages/home/controller.dart';
-import 'package:PiliPlus/pages/mine/view.dart';
-import 'package:PiliPlus/services/account_service.dart';
-import 'package:PiliPlus/utils/extension/get_ext.dart';
-import 'package:PiliPlus/utils/extension/iterable_ext.dart';
-import 'package:PiliPlus/utils/feed_back.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
-import 'package:PiliPlus/utils/update.dart';
+import 'package:vellapili/common/widgets/view_safe_area.dart';
+import 'package:vellapili/grpc/dyn.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/http/msg.dart';
+import 'package:vellapili/models/common/dynamic/dynamic_badge_mode.dart';
+import 'package:vellapili/models/common/home_tab_type.dart';
+import 'package:vellapili/models/common/msg/msg_unread_type.dart';
+import 'package:vellapili/models/common/nav_bar_config.dart';
+import 'package:vellapili/pages/dynamics/controller.dart';
+import 'package:vellapili/pages/home/controller.dart';
+import 'package:vellapili/pages/mine/view.dart';
+import 'package:vellapili/services/account_service.dart';
+import 'package:vellapili/utils/extension/get_ext.dart';
+import 'package:vellapili/utils/extension/iterable_ext.dart';
+import 'package:vellapili/utils/feed_back.dart';
+import 'package:vellapili/utils/storage.dart';
+import 'package:vellapili/utils/storage_key.dart';
+import 'package:vellapili/utils/storage_pref.dart';
+import 'package:vellapili/utils/update.dart';
 import 'package:collection/collection.dart';
 import 'package:easy_debounce/easy_throttle.dart';
 import 'package:get/get.dart';
@@ -296,8 +296,6 @@ class MainController extends GetxController
       selectedIndex.value = value;
       if (mainTabBarView) {
         controller.animateTo(value);
-      } else {
-        controller.jumpToPage(value);
       }
       if (currentNav == NavigationBarType.home) {
         checkDefaultSearch();

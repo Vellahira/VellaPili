@@ -1,13 +1,13 @@
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/dynamics/result.dart';
-import 'package:PiliPlus/pages/dynamics/widgets/dynamic_panel.dart';
-import 'package:PiliPlus/pages/member_dynamics/controller.dart';
-import 'package:PiliPlus/utils/global_data.dart';
-import 'package:PiliPlus/utils/utils.dart';
-import 'package:PiliPlus/utils/waterfall.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/dynamics/result.dart';
+import 'package:vellapili/pages/dynamics/widgets/dynamic_panel.dart';
+import 'package:vellapili/pages/member_dynamics/controller.dart';
+import 'package:vellapili/utils/global_data.dart';
+import 'package:vellapili/utils/utils.dart';
+import 'package:vellapili/utils/waterfall.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -62,7 +62,7 @@ class _MemberDynamicsPageState extends State<MemberDynamicsPage>
     isClampingScrollPhysics: widget.mid != null,
     onRefresh: _memberDynamicController.onRefresh,
     child: CustomScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       slivers: [
         SliverPadding(
           padding: EdgeInsets.only(bottom: padding.bottom + 100),

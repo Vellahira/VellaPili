@@ -1,15 +1,15 @@
-import 'package:PiliPlus/models/common/enum_with_label.dart';
-import 'package:PiliPlus/pages/common/common_controller.dart';
-import 'package:PiliPlus/pages/hot/controller.dart';
-import 'package:PiliPlus/pages/hot/view.dart';
-import 'package:PiliPlus/pages/live/controller.dart';
-import 'package:PiliPlus/pages/live/view.dart';
-import 'package:PiliPlus/pages/pgc/controller.dart';
-import 'package:PiliPlus/pages/pgc/view.dart';
-import 'package:PiliPlus/pages/rank/controller.dart';
-import 'package:PiliPlus/pages/rank/view.dart';
-import 'package:PiliPlus/pages/rcmd/controller.dart';
-import 'package:PiliPlus/pages/rcmd/view.dart';
+import 'package:vellapili/models/common/enum_with_label.dart';
+import 'package:vellapili/pages/common/common_controller.dart';
+import 'package:vellapili/pages/hot/controller.dart';
+import 'package:vellapili/pages/hot/view.dart';
+import 'package:vellapili/pages/live/controller.dart';
+import 'package:vellapili/pages/live/view.dart';
+import 'package:vellapili/pages/pgc/controller.dart';
+import 'package:vellapili/pages/pgc/view.dart';
+import 'package:vellapili/pages/rank/controller.dart';
+import 'package:vellapili/pages/rank/view.dart';
+import 'package:vellapili/pages/rcmd/controller.dart';
+import 'package:vellapili/pages/rcmd/view.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 

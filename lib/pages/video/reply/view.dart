@@ -1,19 +1,19 @@
-import 'package:PiliPlus/common/skeleton/video_reply.dart';
-import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/sliver/sliver_floating_header.dart';
-import 'package:PiliPlus/grpc/bilibili/main/community/reply/v1.pb.dart'
+import 'package:vellapili/common/skeleton/video_reply.dart';
+import 'package:vellapili/common/sliver_single_child_delegate.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/sliver/sliver_floating_header.dart';
+import 'package:vellapili/grpc/bilibili/main/community/reply/v1.pb.dart'
     show ReplyInfo, MainListReply;
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/pages/common/fab_mixin.dart';
-import 'package:PiliPlus/pages/common/reply/reply_footer_mixin.dart';
-import 'package:PiliPlus/pages/common/reply/vote/reply_vote_item.dart';
-import 'package:PiliPlus/pages/video/reply/controller.dart';
-import 'package:PiliPlus/pages/video/reply/widgets/reply_item_grpc.dart';
-import 'package:PiliPlus/utils/feed_back.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/pages/common/fab_mixin.dart';
+import 'package:vellapili/pages/common/reply/reply_footer_mixin.dart';
+import 'package:vellapili/pages/common/reply/vote/reply_vote_item.dart';
+import 'package:vellapili/pages/video/reply/controller.dart';
+import 'package:vellapili/pages/video/reply/widgets/reply_item_grpc.dart';
+import 'package:vellapili/utils/feed_back.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -76,7 +76,7 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
         child: ScaffoldLayout(
           body: CustomScrollView(
             controller: widget.isNested ? null : controller.scrollController,
-            physics: const AlwaysScrollableScrollPhysics(),
+            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
             key: const PageStorageKey(_VideoReplyPanelState),
             slivers: [
               SliverFloatingHeaderWidget(

@@ -1,14 +1,14 @@
-import 'package:PiliPlus/common/constants.dart';
-import 'package:PiliPlus/http/api.dart';
-import 'package:PiliPlus/http/init.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/emote/data.dart';
-import 'package:PiliPlus/models_new/emote/package.dart';
-import 'package:PiliPlus/models_new/reply/data.dart';
-import 'package:PiliPlus/models_new/reply2reply/data.dart';
-import 'package:PiliPlus/models_new/reply_interaction/data.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/accounts/account.dart';
+import 'package:vellapili/common/constants.dart';
+import 'package:vellapili/http/api.dart';
+import 'package:vellapili/http/init.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models_new/emote/data.dart';
+import 'package:vellapili/models_new/emote/package.dart';
+import 'package:vellapili/models_new/reply/data.dart';
+import 'package:vellapili/models_new/reply2reply/data.dart';
+import 'package:vellapili/models_new/reply_interaction/data.dart';
+import 'package:vellapili/utils/accounts.dart';
+import 'package:vellapili/utils/accounts/account.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 

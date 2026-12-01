@@ -1,8 +1,8 @@
-import 'package:PiliPlus/http/api.dart';
-import 'package:PiliPlus/http/init.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models/user/danmaku_block.dart';
-import 'package:PiliPlus/utils/accounts.dart';
+import 'package:vellapili/http/api.dart';
+import 'package:vellapili/http/init.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models/user/danmaku_block.dart';
+import 'package:vellapili/utils/accounts.dart';
 import 'package:dio/dio.dart';
 
 abstract final class DanmakuFilterHttp {

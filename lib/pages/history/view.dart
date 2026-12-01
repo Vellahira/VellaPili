@@ -1,19 +1,19 @@
-import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
-import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart';
-import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart'
+import 'package:vellapili/common/widgets/appbar/appbar.dart';
+import 'package:vellapili/common/widgets/flutter/pop_scope.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/gesture/horizontal_drag_gesture_recognizer.dart';
+import 'package:vellapili/common/widgets/keep_alive_wrapper.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart'
     show tabBarScrollPhysics;
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/models_new/history/list.dart';
-import 'package:PiliPlus/pages/history/base_controller.dart';
-import 'package:PiliPlus/pages/history/controller.dart';
-import 'package:PiliPlus/pages/history/widgets/item.dart';
-import 'package:PiliPlus/utils/extension/scroll_controller_ext.dart';
-import 'package:PiliPlus/utils/grid.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/models_new/history/list.dart';
+import 'package:vellapili/pages/history/base_controller.dart';
+import 'package:vellapili/pages/history/controller.dart';
+import 'package:vellapili/pages/history/widgets/item.dart';
+import 'package:vellapili/utils/extension/scroll_controller_ext.dart';
+import 'package:vellapili/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -64,7 +64,7 @@ class _HistoryPageState extends State<HistoryPage>
     Widget child = refreshIndicator(
       onRefresh: _historyController.onRefresh,
       child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         controller: _historyController.scrollController,
         slivers: [
           SliverPadding(

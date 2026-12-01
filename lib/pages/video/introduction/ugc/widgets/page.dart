@@ -1,9 +1,9 @@
-import 'package:PiliPlus/common/assets.dart';
-import 'package:PiliPlus/models_new/video/video_detail/episode.dart';
-import 'package:PiliPlus/models_new/video/video_detail/page.dart';
-import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/scroll_offset_helper.dart';
+import 'package:vellapili/common/assets.dart';
+import 'package:vellapili/models_new/video/video_detail/episode.dart';
+import 'package:vellapili/models_new/video/video_detail/page.dart';
+import 'package:vellapili/pages/video/introduction/ugc/controller.dart';
+import 'package:vellapili/utils/extension/num_ext.dart';
+import 'package:vellapili/utils/scroll_offset_helper.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -144,7 +144,7 @@ class _PagePanelState extends State<PagePanel> {
               itemCount: _parts.length,
               scrollDirection: .horizontal,
               controller: _scrollController,
-              physics: const AlwaysScrollableScrollPhysics(),
+              physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
               itemBuilder: (context, index) => _buildItem(index),
             ),
           )

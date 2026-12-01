@@ -3,11 +3,11 @@ import 'dart:io' show File;
 import 'dart:typed_data';
 import 'dart:ui' show loadFontFromList;
 
-import 'package:PiliPlus/utils/android/bindings.g.dart';
-import 'package:PiliPlus/utils/fontconfig.g.dart';
-import 'package:PiliPlus/utils/path_utils.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
+import 'package:vellapili/utils/android/bindings.g.dart';
+import 'package:vellapili/utils/fontconfig.g.dart';
+import 'package:vellapili/utils/path_utils.dart';
+import 'package:vellapili/utils/storage.dart';
+import 'package:vellapili/utils/storage_key.dart';
 import 'package:ffi/ffi.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart'
@@ -47,6 +47,7 @@ abstract final class FontUtils {
         return const (fontFamily: null, isCustom: false);
       }
     } else {
+      // 默认不指定字族：中文 Windows 上就是微软雅黑
       return (fontFamily: appFont, isCustom: false);
     }
   }

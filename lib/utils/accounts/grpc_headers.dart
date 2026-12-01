@@ -1,13 +1,13 @@
 import 'dart:convert';
 
-import 'package:PiliPlus/common/constants.dart';
-import 'package:PiliPlus/grpc/bilibili/metadata.pb.dart';
-import 'package:PiliPlus/grpc/bilibili/metadata/device.pb.dart';
-import 'package:PiliPlus/grpc/bilibili/metadata/fawkes.pb.dart';
-import 'package:PiliPlus/grpc/bilibili/metadata/locale.pb.dart';
-import 'package:PiliPlus/grpc/bilibili/metadata/network.pb.dart' as network;
-import 'package:PiliPlus/utils/accounts/account.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/constants.dart';
+import 'package:vellapili/grpc/bilibili/metadata.pb.dart';
+import 'package:vellapili/grpc/bilibili/metadata/device.pb.dart';
+import 'package:vellapili/grpc/bilibili/metadata/fawkes.pb.dart';
+import 'package:vellapili/grpc/bilibili/metadata/locale.pb.dart';
+import 'package:vellapili/grpc/bilibili/metadata/network.pb.dart' as network;
+import 'package:vellapili/utils/accounts/account.dart';
+import 'package:vellapili/utils/utils.dart';
 
 abstract final class GrpcHeaders {
   static const _build = 2001100;

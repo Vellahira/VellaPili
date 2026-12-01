@@ -1,15 +1,15 @@
-import 'package:PiliPlus/common/skeleton/whisper_item.dart';
-import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
-import 'package:PiliPlus/common/widgets/flutter/refresh_indicator.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/grpc/bilibili/app/im/v1.pb.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/pages/whisper/controller.dart';
-import 'package:PiliPlus/pages/whisper/widgets/item.dart';
-import 'package:PiliPlus/utils/extension/theme_ext.dart';
-import 'package:PiliPlus/utils/extension/three_dot_ext.dart';
-import 'package:PiliPlus/utils/theme_utils.dart';
+import 'package:vellapili/common/skeleton/whisper_item.dart';
+import 'package:vellapili/common/sliver_single_child_delegate.dart';
+import 'package:vellapili/common/widgets/flutter/refresh_indicator.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/grpc/bilibili/app/im/v1.pb.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/pages/whisper/controller.dart';
+import 'package:vellapili/pages/whisper/widgets/item.dart';
+import 'package:vellapili/utils/extension/theme_ext.dart';
+import 'package:vellapili/utils/extension/three_dot_ext.dart';
+import 'package:vellapili/utils/theme_utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
@@ -96,7 +96,7 @@ class _WhisperPageState extends State<WhisperPage> {
       body: refreshIndicator(
         onRefresh: _controller.onRefresh,
         child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
+          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           slivers: [
             _buildTopItems(theme, padding),
             SliverPadding(

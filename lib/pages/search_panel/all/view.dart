@@ -1,13 +1,13 @@
-import 'package:PiliPlus/models/search/result.dart';
-import 'package:PiliPlus/models/search/search_esports.dart';
-import 'package:PiliPlus/pages/search_panel/all/controller.dart';
-import 'package:PiliPlus/pages/search_panel/all/widgets/activity.dart';
-import 'package:PiliPlus/pages/search_panel/all/widgets/esports.dart';
-import 'package:PiliPlus/pages/search_panel/all/widgets/user.dart';
-import 'package:PiliPlus/pages/search_panel/pgc/widgets/item.dart';
-import 'package:PiliPlus/pages/search_panel/video/view.dart';
-import 'package:PiliPlus/pages/search_panel/view.dart';
-import 'package:PiliPlus/utils/grid.dart';
+import 'package:vellapili/models/search/result.dart';
+import 'package:vellapili/models/search/search_esports.dart';
+import 'package:vellapili/pages/search_panel/all/controller.dart';
+import 'package:vellapili/pages/search_panel/all/widgets/activity.dart';
+import 'package:vellapili/pages/search_panel/all/widgets/esports.dart';
+import 'package:vellapili/pages/search_panel/all/widgets/user.dart';
+import 'package:vellapili/pages/search_panel/pgc/widgets/item.dart';
+import 'package:vellapili/pages/search_panel/video/view.dart';
+import 'package:vellapili/pages/search_panel/view.dart';
+import 'package:vellapili/utils/grid.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart'
     hide SliverGridDelegateWithMaxCrossAxisExtent;
@@ -99,7 +99,7 @@ class _SearchAllPanelState
         itemExtent: 340,
         itemCount: list.length,
         scrollDirection: .horizontal,
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         itemBuilder: (context, index) {
           return SearchPgcItem(item: list[index]);
         },

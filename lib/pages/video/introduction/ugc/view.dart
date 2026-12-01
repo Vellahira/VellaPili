@@ -1,52 +1,51 @@
-import 'package:PiliPlus/common/assets.dart';
-import 'package:PiliPlus/common/constants.dart';
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/animated_height.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
-import 'package:PiliPlus/common/widgets/dialog/dialog.dart';
-import 'package:PiliPlus/common/widgets/expandable.dart';
-import 'package:PiliPlus/common/widgets/gesture/tap_gesture_recognizer.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/pendant_avatar.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart'
+import 'package:vellapili/common/assets.dart';
+import 'package:vellapili/common/constants.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/animated_height.dart';
+import 'package:vellapili/common/widgets/dialog/dialog.dart';
+import 'package:vellapili/common/widgets/expandable.dart';
+import 'package:vellapili/common/widgets/gesture/tap_gesture_recognizer.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/pendant_avatar.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart'
     show ReloadScrollPhysics;
-import 'package:PiliPlus/common/widgets/selection_text.dart';
-import 'package:PiliPlus/common/widgets/stat/stat.dart';
-import 'package:PiliPlus/common/widgets/translucent_column.dart';
-import 'package:PiliPlus/http/sponsor_block.dart';
-import 'package:PiliPlus/models_new/video/video_ai_conclusion/model_result.dart';
-import 'package:PiliPlus/models_new/video/video_detail/data.dart';
-import 'package:PiliPlus/models_new/video/video_detail/desc_v2.dart';
-import 'package:PiliPlus/models_new/video/video_detail/episode.dart';
-import 'package:PiliPlus/models_new/video/video_detail/staff.dart';
-import 'package:PiliPlus/models_new/video/video_detail/stat.dart';
-import 'package:PiliPlus/models_new/video/video_tag/data.dart';
-import 'package:PiliPlus/pages/mine/controller.dart';
-import 'package:PiliPlus/pages/search/widgets/search_text.dart';
-import 'package:PiliPlus/pages/video/controller.dart';
-import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
-import 'package:PiliPlus/pages/video/introduction/ugc/widgets/action_item.dart';
-import 'package:PiliPlus/pages/video/introduction/ugc/widgets/page.dart';
-import 'package:PiliPlus/pages/video/introduction/ugc/widgets/season.dart';
-import 'package:PiliPlus/utils/app_scheme.dart';
-import 'package:PiliPlus/utils/bili_colors.dart';
-import 'package:PiliPlus/utils/date_utils.dart';
-import 'package:PiliPlus/utils/duration_utils.dart';
-import 'package:PiliPlus/utils/extension/get_ext.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/extension/string_ext.dart';
-import 'package:PiliPlus/utils/extension/theme_ext.dart';
-import 'package:PiliPlus/utils/feed_back.dart';
-import 'package:PiliPlus/utils/id_utils.dart';
-import 'package:PiliPlus/utils/num_utils.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/request_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
+import 'package:vellapili/common/widgets/selection_text.dart';
+import 'package:vellapili/common/widgets/stat/stat.dart';
+import 'package:vellapili/common/widgets/translucent_column.dart';
+import 'package:vellapili/http/sponsor_block.dart';
+import 'package:vellapili/models_new/video/video_ai_conclusion/model_result.dart';
+import 'package:vellapili/models_new/video/video_detail/data.dart';
+import 'package:vellapili/models_new/video/video_detail/desc_v2.dart';
+import 'package:vellapili/models_new/video/video_detail/episode.dart';
+import 'package:vellapili/models_new/video/video_detail/staff.dart';
+import 'package:vellapili/models_new/video/video_detail/stat.dart';
+import 'package:vellapili/models_new/video/video_tag/data.dart';
+import 'package:vellapili/pages/mine/controller.dart';
+import 'package:vellapili/pages/search/widgets/search_text.dart';
+import 'package:vellapili/pages/video/controller.dart';
+import 'package:vellapili/pages/video/introduction/ugc/controller.dart';
+import 'package:vellapili/pages/video/introduction/ugc/widgets/action_item.dart';
+import 'package:vellapili/pages/video/introduction/ugc/widgets/page.dart';
+import 'package:vellapili/pages/video/introduction/ugc/widgets/season.dart';
+import 'package:vellapili/utils/app_scheme.dart';
+import 'package:vellapili/utils/bili_colors.dart';
+import 'package:vellapili/utils/date_utils.dart';
+import 'package:vellapili/utils/duration_utils.dart';
+import 'package:vellapili/utils/extension/get_ext.dart';
+import 'package:vellapili/utils/extension/num_ext.dart';
+import 'package:vellapili/utils/extension/string_ext.dart';
+import 'package:vellapili/utils/extension/theme_ext.dart';
+import 'package:vellapili/utils/feed_back.dart';
+import 'package:vellapili/utils/id_utils.dart';
+import 'package:vellapili/utils/num_utils.dart';
+import 'package:vellapili/utils/page_utils.dart';
+import 'package:vellapili/utils/platform_utils.dart';
+import 'package:vellapili/utils/request_utils.dart';
+import 'package:vellapili/utils/utils.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 class UgcIntroPanel extends StatefulWidget {
@@ -417,14 +416,24 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
       if (isSelectable) {
         return SelectionText.rich(
           textSpan,
-          style: const TextStyle(fontSize: 16),
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            height: 1.4,
+            color: colorScheme.onSurface,
+          ),
         );
       }
       return Text.rich(
         textSpan,
         maxLines: isExpand ? null : 2,
         overflow: isExpand ? null : .ellipsis,
-        style: const TextStyle(fontSize: 16),
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+          height: 1.4,
+          color: colorScheme.onSurface,
+        ),
       );
     }
 
@@ -480,8 +489,9 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.thumbsUp),
-              selectIcon: const Icon(FontAwesomeIcons.solidThumbsUp),
+              icon: const Icon(LucideIcons.thumbsUp),
+              selectIcon: const Icon(LucideIcons.thumbsUp),
+              
               selectStatus: introController.hasLike.value,
               semanticsLabel: '点赞',
               text: !isLoading ? NumUtils.numFormat(stat!.like) : null,
@@ -491,8 +501,9 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           ),
           Obx(
             () => ActionItem(
-              icon: const Icon(FontAwesomeIcons.thumbsDown),
-              selectIcon: const Icon(FontAwesomeIcons.solidThumbsDown),
+              icon: const Icon(LucideIcons.thumbsDown),
+              selectIcon: const Icon(LucideIcons.thumbsDown),
+              
               onTap: () => introController.handleAction(
                 introController.actionDislikeVideo,
               ),
@@ -504,8 +515,9 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.b),
-              selectIcon: const Icon(FontAwesomeIcons.b),
+              icon: const Icon(LucideIcons.coins),
+              selectIcon: const Icon(LucideIcons.coins),
+              
               onTap: introController.actionCoinVideo,
               selectStatus: introController.hasCoin,
               semanticsLabel: '投币',
@@ -515,8 +527,9 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
           Obx(
             () => ActionItem(
               animation: introController.tripleAnimation,
-              icon: const Icon(FontAwesomeIcons.star),
-              selectIcon: const Icon(FontAwesomeIcons.solidStar),
+              icon: const Icon(LucideIcons.star),
+              selectIcon: const Icon(LucideIcons.star),
+              
               onTap: () => introController.showFavBottomSheet(context),
               onLongPress: () => introController.showFavBottomSheet(
                 context,
@@ -528,15 +541,16 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             ),
           ),
           ActionItem(
-            icon: const Icon(CustomIcons.download),
+            icon: const Icon(LucideIcons.download),
             onTap: () => videoDetailCtr.onDownload(context),
             text: '缓存',
             semanticsLabel: '缓存',
           ),
           Obx(
             () => ActionItem(
-              icon: const Icon(FontAwesomeIcons.clock),
-              selectIcon: const Icon(FontAwesomeIcons.solidClock),
+              icon: const Icon(LucideIcons.clock),
+              selectIcon: const Icon(LucideIcons.clock),
+              
               onTap: () =>
                   introController.handleAction(introController.viewLater),
               selectStatus: introController.hasLater.value,
@@ -545,7 +559,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
             ),
           ),
           ActionItem(
-            icon: const Icon(FontAwesomeIcons.shareFromSquare),
+            icon: const Icon(LucideIcons.share2),
             onTap: () => introController.actionShareVideo(context),
             selectStatus: false,
             semanticsLabel: '分享',
@@ -906,7 +920,6 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
     child: Obx(
       () {
         final userStat = introController.userStat.value;
-        final isVip = (userStat.card?.vip?.status ?? 0) > 0;
         return Row(
           spacing: 10,
           mainAxisSize: .min,
@@ -927,9 +940,7 @@ class _UgcIntroPanelState extends State<UgcIntroPanel> {
                   overflow: .ellipsis,
                   style: TextStyle(
                     fontSize: 13,
-                    color: isVip && userStat.card?.vip?.type == 2
-                        ? colorScheme.vipColor
-                        : null,
+                    color: colorScheme.onSurface,
                   ),
                 ),
                 Text(

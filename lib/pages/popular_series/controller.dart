@@ -1,12 +1,12 @@
-import 'package:PiliPlus/common/widgets/scroll_physics.dart' show ReloadMixin;
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/http/video.dart';
-import 'package:PiliPlus/models/model_hot_video_item.dart';
-import 'package:PiliPlus/models_new/popular/popular_series_list/list.dart';
-import 'package:PiliPlus/models_new/popular/popular_series_one/config.dart';
-import 'package:PiliPlus/models_new/popular/popular_series_one/data.dart';
-import 'package:PiliPlus/pages/common/common_list_controller.dart';
-import 'package:PiliPlus/utils/extension/iterable_ext.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart' show ReloadMixin;
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/http/video.dart';
+import 'package:vellapili/models/model_hot_video_item.dart';
+import 'package:vellapili/models_new/popular/popular_series_list/list.dart';
+import 'package:vellapili/models_new/popular/popular_series_one/config.dart';
+import 'package:vellapili/models_new/popular/popular_series_one/data.dart';
+import 'package:vellapili/pages/common/common_list_controller.dart';
+import 'package:vellapili/utils/extension/iterable_ext.dart';
 import 'package:get/get.dart';
 
 class PopularSeriesController

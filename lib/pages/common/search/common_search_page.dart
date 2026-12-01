@@ -1,12 +1,12 @@
-import 'package:PiliPlus/common/widgets/appbar/appbar.dart';
-import 'package:PiliPlus/common/widgets/flutter/pop_scope.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/http_error.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
-import 'package:PiliPlus/common/widgets/view_sliver_safe_area.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/pages/common/multi_select/base.dart';
-import 'package:PiliPlus/pages/common/search/common_search_controller.dart';
+import 'package:vellapili/common/widgets/appbar/appbar.dart';
+import 'package:vellapili/common/widgets/flutter/pop_scope.dart';
+import 'package:vellapili/common/widgets/loading_widget/http_error.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/view_insets_safe_area.dart';
+import 'package:vellapili/common/widgets/view_sliver_safe_area.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/pages/common/multi_select/base.dart';
+import 'package:vellapili/pages/common/search/common_search_controller.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -42,7 +42,7 @@ abstract class CommonSearchPageState<S extends StatefulWidget, R, T>
       appBar: _buildBar(multiSelect),
       body: ViewInsetsSafeArea(
         child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
+          physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
           controller: controller.scrollController,
           slivers: [
             ViewSliverSafeArea(

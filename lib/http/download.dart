@@ -1,15 +1,15 @@
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/http/video.dart';
-import 'package:PiliPlus/models/common/account_type.dart';
-import 'package:PiliPlus/models/common/video/base_quality.dart';
-import 'package:PiliPlus/models/common/video/video_decode_type.dart';
-import 'package:PiliPlus/models/common/video/video_type.dart';
-import 'package:PiliPlus/models/video/play/url.dart';
-import 'package:PiliPlus/models_new/download/bili_download_entry_info.dart';
-import 'package:PiliPlus/models_new/download/bili_download_media_file_info.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
-import 'package:PiliPlus/utils/video_utils.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/http/video.dart';
+import 'package:vellapili/models/common/account_type.dart';
+import 'package:vellapili/models/common/video/base_quality.dart';
+import 'package:vellapili/models/common/video/video_decode_type.dart';
+import 'package:vellapili/models/common/video/video_type.dart';
+import 'package:vellapili/models/video/play/url.dart';
+import 'package:vellapili/models_new/download/bili_download_entry_info.dart';
+import 'package:vellapili/models_new/download/bili_download_media_file_info.dart';
+import 'package:vellapili/utils/accounts.dart';
+import 'package:vellapili/utils/storage_pref.dart';
+import 'package:vellapili/utils/video_utils.dart';
 import 'package:collection/collection.dart';
 
 abstract final class DownloadHttp {

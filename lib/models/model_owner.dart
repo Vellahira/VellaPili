@@ -1,6 +1,6 @@
-import 'package:PiliPlus/models/model_video.dart';
-import 'package:PiliPlus/models_new/dynamic/dyn_mention/item.dart';
-import 'package:PiliPlus/utils/parse_int.dart';
+import 'package:vellapili/models/model_video.dart';
+import 'package:vellapili/models_new/dynamic/dyn_mention/item.dart';
+import 'package:vellapili/utils/parse_int.dart';
 import 'package:hive_ce/hive.dart';
 
 part 'model_owner.g.dart';

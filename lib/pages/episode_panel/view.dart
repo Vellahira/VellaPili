@@ -1,38 +1,38 @@
 import 'dart:async' show StreamSubscription;
 
-import 'package:PiliPlus/common/assets.dart';
-import 'package:PiliPlus/common/style.dart';
-import 'package:PiliPlus/common/widgets/badge.dart';
-import 'package:PiliPlus/common/widgets/button/icon_button.dart';
-import 'package:PiliPlus/common/widgets/image/image_save.dart';
-import 'package:PiliPlus/common/widgets/image/network_img_layer.dart';
-import 'package:PiliPlus/common/widgets/keep_alive_wrapper.dart';
-import 'package:PiliPlus/common/widgets/scroll_physics.dart'
+import 'package:vellapili/common/assets.dart';
+import 'package:vellapili/common/style.dart';
+import 'package:vellapili/common/widgets/badge.dart';
+import 'package:vellapili/common/widgets/button/icon_button.dart';
+import 'package:vellapili/common/widgets/image/image_save.dart';
+import 'package:vellapili/common/widgets/image/network_img_layer.dart';
+import 'package:vellapili/common/widgets/keep_alive_wrapper.dart';
+import 'package:vellapili/common/widgets/scroll_physics.dart'
     show tabBarScrollPhysics;
-import 'package:PiliPlus/common/widgets/stat/stat.dart';
-import 'package:PiliPlus/http/fav.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/http/video.dart';
-import 'package:PiliPlus/models/common/episode_panel_type.dart';
-import 'package:PiliPlus/models/common/pgc_episode_type.dart';
-import 'package:PiliPlus/models_new/pgc/pgc_info_model/episode.dart' as pgc;
-import 'package:PiliPlus/models_new/pgc/pgc_info_model/result.dart';
-import 'package:PiliPlus/models_new/video/video_detail/data.dart';
-import 'package:PiliPlus/models_new/video/video_detail/episode.dart' as ugc;
-import 'package:PiliPlus/models_new/video/video_detail/page.dart';
-import 'package:PiliPlus/models_new/video/video_detail/section.dart';
-import 'package:PiliPlus/pages/common/common_intro_controller.dart';
-import 'package:PiliPlus/pages/common/slide/common_slide_page.dart';
-import 'package:PiliPlus/pages/video/introduction/pgc/controller.dart';
-import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
-import 'package:PiliPlus/pages/video/introduction/ugc/widgets/page.dart';
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/date_utils.dart';
-import 'package:PiliPlus/utils/duration_utils.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/id_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/scroll_offset_helper.dart';
+import 'package:vellapili/common/widgets/stat/stat.dart';
+import 'package:vellapili/http/fav.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/http/video.dart';
+import 'package:vellapili/models/common/episode_panel_type.dart';
+import 'package:vellapili/models/common/pgc_episode_type.dart';
+import 'package:vellapili/models_new/pgc/pgc_info_model/episode.dart' as pgc;
+import 'package:vellapili/models_new/pgc/pgc_info_model/result.dart';
+import 'package:vellapili/models_new/video/video_detail/data.dart';
+import 'package:vellapili/models_new/video/video_detail/episode.dart' as ugc;
+import 'package:vellapili/models_new/video/video_detail/page.dart';
+import 'package:vellapili/models_new/video/video_detail/section.dart';
+import 'package:vellapili/pages/common/common_intro_controller.dart';
+import 'package:vellapili/pages/common/slide/common_slide_page.dart';
+import 'package:vellapili/pages/video/introduction/pgc/controller.dart';
+import 'package:vellapili/pages/video/introduction/ugc/controller.dart';
+import 'package:vellapili/pages/video/introduction/ugc/widgets/page.dart';
+import 'package:vellapili/utils/accounts.dart';
+import 'package:vellapili/utils/date_utils.dart';
+import 'package:vellapili/utils/duration_utils.dart';
+import 'package:vellapili/utils/extension/num_ext.dart';
+import 'package:vellapili/utils/id_utils.dart';
+import 'package:vellapili/utils/platform_utils.dart';
+import 'package:vellapili/utils/scroll_offset_helper.dart';
 import 'package:collection/collection.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
@@ -445,7 +445,7 @@ class _EpisodePanelState extends State<EpisodePanel>
     child = CustomScrollView(
       controller: _scrollController,
       reverse: _isReversed(tabIndex),
-      physics: const AlwaysScrollableScrollPhysics(),
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       slivers: [
         SliverPadding(
           padding: EdgeInsets.only(

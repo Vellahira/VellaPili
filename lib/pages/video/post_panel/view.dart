@@ -1,22 +1,22 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:PiliPlus/common/widgets/button/icon_button.dart';
-import 'package:PiliPlus/common/widgets/loading_widget/loading_widget.dart';
-import 'package:PiliPlus/common/widgets/pair.dart';
-import 'package:PiliPlus/common/widgets/scaffold/simple_scaffold.dart';
-import 'package:PiliPlus/common/widgets/view_insets_safe_area.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/http/sponsor_block.dart';
-import 'package:PiliPlus/models/common/sponsor_block/action_type.dart';
-import 'package:PiliPlus/models/common/sponsor_block/post_segment_model.dart';
-import 'package:PiliPlus/models/common/sponsor_block/segment_type.dart';
-import 'package:PiliPlus/pages/common/slide/common_slide_page.dart';
-import 'package:PiliPlus/pages/video/controller.dart';
-import 'package:PiliPlus/pages/video/post_panel/popup_menu_text.dart';
-import 'package:PiliPlus/plugin/pl_player/controller.dart';
-import 'package:PiliPlus/utils/duration_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
+import 'package:vellapili/common/widgets/button/icon_button.dart';
+import 'package:vellapili/common/widgets/loading_widget/loading_widget.dart';
+import 'package:vellapili/common/widgets/pair.dart';
+import 'package:vellapili/common/widgets/scaffold/simple_scaffold.dart';
+import 'package:vellapili/common/widgets/view_insets_safe_area.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/http/sponsor_block.dart';
+import 'package:vellapili/models/common/sponsor_block/action_type.dart';
+import 'package:vellapili/models/common/sponsor_block/post_segment_model.dart';
+import 'package:vellapili/models/common/sponsor_block/segment_type.dart';
+import 'package:vellapili/pages/common/slide/common_slide_page.dart';
+import 'package:vellapili/pages/video/controller.dart';
+import 'package:vellapili/pages/video/post_panel/popup_menu_text.dart';
+import 'package:vellapili/plugin/pl_player/controller.dart';
+import 'package:vellapili/utils/duration_utils.dart';
+import 'package:vellapili/utils/platform_utils.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
@@ -344,7 +344,7 @@ class _PostPanelState extends State<PostPanel>
     }
     return ListView.builder(
       key: _key,
-      physics: const AlwaysScrollableScrollPhysics(),
+      physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
       padding: EdgeInsets.only(bottom: 88 + bottom),
       itemCount: list.length,
       itemBuilder: (context, index) {

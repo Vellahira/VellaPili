@@ -3,56 +3,56 @@ import 'dart:convert' show utf8;
 import 'dart:io' show Platform;
 import 'dart:typed_data' show Uint8List;
 
-import 'package:PiliPlus/common/widgets/button/icon_button.dart';
-import 'package:PiliPlus/common/widgets/custom_icon.dart';
-import 'package:PiliPlus/common/widgets/dialog/report.dart';
-import 'package:PiliPlus/common/widgets/dialog/simple_dialog_option.dart';
-import 'package:PiliPlus/common/widgets/marquee.dart';
-import 'package:PiliPlus/common/widgets/player_bar.dart';
-import 'package:PiliPlus/http/danmaku.dart';
-import 'package:PiliPlus/http/danmaku_block.dart';
-import 'package:PiliPlus/http/live.dart';
-import 'package:PiliPlus/http/loading_state.dart';
-import 'package:PiliPlus/http/video.dart';
-import 'package:PiliPlus/models/common/super_resolution_type.dart';
-import 'package:PiliPlus/models/common/video/base_quality.dart';
-import 'package:PiliPlus/models/common/video/cdn_type.dart';
-import 'package:PiliPlus/models/common/video/video_decode_type.dart';
-import 'package:PiliPlus/models/video/play/url.dart';
-import 'package:PiliPlus/models_new/video/video_play_info/subtitle.dart';
-import 'package:PiliPlus/pages/common/common_intro_controller.dart';
-import 'package:PiliPlus/pages/danmaku/danmaku_model.dart';
-import 'package:PiliPlus/pages/setting/models/play_settings.dart'
+import 'package:vellapili/common/widgets/button/icon_button.dart';
+import 'package:vellapili/common/widgets/custom_icon.dart';
+import 'package:vellapili/common/widgets/dialog/report.dart';
+import 'package:vellapili/common/widgets/dialog/simple_dialog_option.dart';
+import 'package:vellapili/common/widgets/marquee.dart';
+import 'package:vellapili/common/widgets/player_bar.dart';
+import 'package:vellapili/http/danmaku.dart';
+import 'package:vellapili/http/danmaku_block.dart';
+import 'package:vellapili/http/live.dart';
+import 'package:vellapili/http/loading_state.dart';
+import 'package:vellapili/http/video.dart';
+import 'package:vellapili/models/common/super_resolution_type.dart';
+import 'package:vellapili/models/common/video/base_quality.dart';
+import 'package:vellapili/models/common/video/cdn_type.dart';
+import 'package:vellapili/models/common/video/video_decode_type.dart';
+import 'package:vellapili/models/video/play/url.dart';
+import 'package:vellapili/models_new/video/video_play_info/subtitle.dart';
+import 'package:vellapili/pages/common/common_intro_controller.dart';
+import 'package:vellapili/pages/danmaku/danmaku_model.dart';
+import 'package:vellapili/pages/setting/models/play_settings.dart'
     show showPlayerVolumeDialog;
-import 'package:PiliPlus/pages/setting/widgets/popup_item.dart';
-import 'package:PiliPlus/pages/setting/widgets/select_dialog.dart';
-import 'package:PiliPlus/pages/video/controller.dart';
-import 'package:PiliPlus/pages/video/introduction/local/controller.dart';
-import 'package:PiliPlus/pages/video/introduction/pgc/controller.dart';
-import 'package:PiliPlus/pages/video/introduction/ugc/controller.dart';
-import 'package:PiliPlus/pages/video/introduction/ugc/widgets/action_item.dart';
-import 'package:PiliPlus/pages/video/introduction/ugc/widgets/menu_row.dart';
-import 'package:PiliPlus/pages/video/widgets/header_mixin.dart';
-import 'package:PiliPlus/plugin/pl_player/controller.dart';
-import 'package:PiliPlus/plugin/pl_player/models/data_source.dart';
-import 'package:PiliPlus/plugin/pl_player/models/play_repeat.dart';
-import 'package:PiliPlus/services/shutdown_timer_service.dart'
+import 'package:vellapili/pages/setting/widgets/popup_item.dart';
+import 'package:vellapili/pages/setting/widgets/select_dialog.dart';
+import 'package:vellapili/pages/video/controller.dart';
+import 'package:vellapili/pages/video/introduction/local/controller.dart';
+import 'package:vellapili/pages/video/introduction/pgc/controller.dart';
+import 'package:vellapili/pages/video/introduction/ugc/controller.dart';
+import 'package:vellapili/pages/video/introduction/ugc/widgets/action_item.dart';
+import 'package:vellapili/pages/video/introduction/ugc/widgets/menu_row.dart';
+import 'package:vellapili/pages/video/widgets/header_mixin.dart';
+import 'package:vellapili/plugin/pl_player/controller.dart';
+import 'package:vellapili/plugin/pl_player/models/data_source.dart';
+import 'package:vellapili/plugin/pl_player/models/play_repeat.dart';
+import 'package:vellapili/services/shutdown_timer_service.dart'
     show shutdownTimerService, ShutdownPanel;
-import 'package:PiliPlus/utils/accounts.dart';
-import 'package:PiliPlus/utils/android/android_helper.dart';
-import 'package:PiliPlus/utils/connectivity_utils.dart';
-import 'package:PiliPlus/utils/extension/num_ext.dart';
-import 'package:PiliPlus/utils/image_utils.dart';
-import 'package:PiliPlus/utils/ios/pip_helper.dart';
-import 'package:PiliPlus/utils/page_utils.dart';
-import 'package:PiliPlus/utils/platform_utils.dart';
-import 'package:PiliPlus/utils/storage.dart';
-import 'package:PiliPlus/utils/storage_key.dart';
-import 'package:PiliPlus/utils/storage_pref.dart';
-import 'package:PiliPlus/utils/storage_utils.dart';
-import 'package:PiliPlus/utils/subtitle_utils.dart';
-import 'package:PiliPlus/utils/utils.dart';
-import 'package:PiliPlus/utils/video_utils.dart';
+import 'package:vellapili/utils/accounts.dart';
+import 'package:vellapili/utils/android/android_helper.dart';
+import 'package:vellapili/utils/connectivity_utils.dart';
+import 'package:vellapili/utils/extension/num_ext.dart';
+import 'package:vellapili/utils/image_utils.dart';
+import 'package:vellapili/utils/ios/pip_helper.dart';
+import 'package:vellapili/utils/page_utils.dart';
+import 'package:vellapili/utils/platform_utils.dart';
+import 'package:vellapili/utils/storage.dart';
+import 'package:vellapili/utils/storage_key.dart';
+import 'package:vellapili/utils/storage_pref.dart';
+import 'package:vellapili/utils/storage_utils.dart';
+import 'package:vellapili/utils/subtitle_utils.dart';
+import 'package:vellapili/utils/utils.dart';
+import 'package:vellapili/utils/video_utils.dart';
 import 'package:battery_plus/battery_plus.dart';
 import 'package:canvas_danmaku/canvas_danmaku.dart';
 import 'package:collection/collection.dart';
@@ -1681,41 +1681,48 @@ class HeaderControlState extends State<HeaderControl>
         mainAxisSize: .min,
         children: [
           PlayerBar(
-            left: Row(
-              mainAxisSize: .min,
-              children: [
-                SizedBox(
-                  width: btnWidth,
-                  height: btnHeight,
-                  child: IconButton(
-                    tooltip: '返回',
-                    style: btnStyle,
-                    icon: const Icon(
-                      FontAwesomeIcons.arrowLeft,
-                      size: 15,
-                      color: Colors.white,
-                    ),
-                    onPressed: () =>
-                        plPlayerController.onPopInvokedWithResult(false, null),
-                  ),
-                ),
-                if (!plPlayerController.isDesktopPip &&
-                    (!isFullScreen || !isPortrait))
+            // 左上角给 macOS 交通灯让位：三个圆最多占到 72，再留一点呼吸。
+            // 全屏时没有红绿灯，不留那么宽。
+            left: Padding(
+              padding: EdgeInsets.only(
+                left: Platform.isMacOS ? (isFullScreen ? 8 : 78) : 12,
+              ),
+              child: Row(
+                mainAxisSize: .min,
+                children: [
                   SizedBox(
                     width: btnWidth,
                     height: btnHeight,
                     child: IconButton(
-                      tooltip: '返回主页',
+                      tooltip: '返回',
                       style: btnStyle,
                       icon: const Icon(
-                        FontAwesomeIcons.house,
+                        FontAwesomeIcons.arrowLeft,
                         size: 15,
                         color: Colors.white,
                       ),
-                      onPressed: plPlayerController.onCloseAll,
+                      onPressed: () =>
+                          plPlayerController.onPopInvokedWithResult(false, null),
                     ),
                   ),
-              ],
+                  if (!plPlayerController.isDesktopPip &&
+                      (!isFullScreen || !isPortrait))
+                    SizedBox(
+                      width: btnWidth,
+                      height: btnHeight,
+                      child: IconButton(
+                        tooltip: '返回主页',
+                        style: btnStyle,
+                        icon: const Icon(
+                          FontAwesomeIcons.house,
+                          size: 15,
+                          color: Colors.white,
+                        ),
+                        onPressed: plPlayerController.onCloseAll,
+                      ),
+                    ),
+                ],
+              ),
             ),
             right: Row(
               mainAxisSize: .min,

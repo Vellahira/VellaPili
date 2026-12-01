@@ -1,8 +1,10 @@
 import 'package:flutter/widgets.dart' show Color;
 
 abstract final class BiliColors {
-  static const pinkLight = Color(0xFFFF6699);
-  static const pinkDark = Color(0xFFD44E7D);
+  // 原来的品牌粉（浅色 FF6699 / 深色 D44E7D）
+  // 现在统一成中性色：深色主题用白，浅色主题用近黑，避免任何粉色残留
+  static const pinkLight = Color(0xFF1A1A1E);
+  static const pinkDark = Color(0xFFFFFFFF);
 
   static const blueLight = Color(0xFF008AC5);
   static const blueDark = Color(0xFF2C9CC8);
