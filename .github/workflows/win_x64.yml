@@ -52,8 +52,16 @@ jobs:
         run: lib/scripts/patch.ps1 windows
 
       - name: Build Windows
+        # media_kit 会在构建时下载 libmpv 并做完整性校验，
+        # 云端网络抖动时会偶发 "Integrity check failed"，所以失败重试一次
+        shell: pwsh
         run: |
           fastforge package --platform windows --targets exe --flutter-build-args="dart-define-from-file=vella_release.json,no-pub" --skip-clean
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "::warning::第一次构建失败，重试一次"
+            fastforge package --platform windows --targets exe --flutter-build-args="dart-define-from-file=vella_release.json,no-pub" --skip-clean
+          }
+          if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - name: Prepare Upload
         run: |
