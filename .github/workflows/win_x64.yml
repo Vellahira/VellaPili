@@ -18,6 +18,9 @@ jobs:
   build-windows-app:
     name: Release Windows x64
     runs-on: windows-latest
+    # 没有这段，新仓库的 GITHUB_TOKEN 是只读的，最后一步创建 Release 会被 403 拒绝
+    permissions:
+      contents: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
