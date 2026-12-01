@@ -1,0 +1,80 @@
+name: Build for macOS
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-macos-app:
+    name: Release macOS
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.9
+
+      - name: Set version
+        shell: pwsh
+        run: |
+          $versionName = $null
+          $versionCode = [int](git rev-list --count HEAD).Trim()
+          $commitHash = (git rev-parse HEAD).Trim()
+          $updatedContent = foreach ($line in (Get-Content -Path 'pubspec.yaml' -Encoding UTF8)) {
+            if ($line -match '^\s*version:\s*([\d\.]+)') {
+              $versionName = $matches[1]
+              "version: $versionName+$versionCode"
+            } else { $line }
+          }
+          $updatedContent | Set-Content -Path 'pubspec.yaml' -Encoding UTF8
+          $data = @{
+            'vella.name' = $versionName
+            'vella.code' = $versionCode
+            'vella.hash' = $commitHash
+            'vella.time' = [int]([DateTimeOffset]::Now.ToUnixTimeSeconds())
+          }
+          $data | ConvertTo-Json -Compress | Out-File 'vella_release.json' -Encoding UTF8
+          Add-Content -Path $env:GITHUB_ENV -Value "version=$versionName+$versionCode"
+
+      - name: Apply Patch
+        shell: pwsh
+        run: lib/scripts/patch.ps1 macos
+
+      - name: Install pods
+        run: |
+          cd macos
+          pod install --repo-update
+
+      - name: Build macOS
+        run: |
+          flutter build macos --release --dart-define-from-file=vella_release.json
+
+      - name: Package
+        run: |
+          cd build/macos/Build/Products/Release
+          ditto -c -k --sequesterRsrc --keepParent "VellaPili.app" "VellaPili_macos_${version}_x64_portable.zip"
+
+      - name: Release
+        if: ${{ github.event.inputs.tag != '' || startsWith(github.ref, 'refs/tags/') }}
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          files: |
+            build/macos/Build/Products/Release/VellaPili_macos_*.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: macOS-app
+          path: build/macos/Build/Products/Release/VellaPili_macos_*.zip
+          archive: false
