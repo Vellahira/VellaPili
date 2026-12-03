@@ -132,6 +132,40 @@ class Request {
     Connectivity().onConnectivityChanged.skip(1).listen(_onConnectivityChanged);
   }
 
+  /// 只走 IPv4 建连。
+  ///
+  /// api/app.bilibili.com 同时有 A 和 AAAA 记录，而很多国内网络没有可用的 IPv6。
+  /// Dart 的 HttpClient 拿到解析结果后是顺序尝试的，先连到 IPv6 会一直等到超时，
+  /// 表现就是「有的请求 200、有的卡 10 秒然后超时」，视频分片也会因此卡顿。
+  static Future<ConnectionTask<Socket>> _ipv4Connection(
+    Uri url,
+    String? proxyHost,
+    int? proxyPort,
+  ) async {
+    final host = proxyHost ?? url.host;
+    final port = proxyPort ?? url.port;
+    var addresses = await InternetAddress.lookup(
+      host,
+      type: InternetAddressType.IPv4,
+    );
+    if (addresses.isEmpty) {
+      // 纯 IPv6 网络下没有 A 记录，回落到全部地址，别把用户挡死
+      addresses = await InternetAddress.lookup(host);
+    }
+    if (addresses.isEmpty) {
+      throw SocketException('没有可用的地址: $host');
+    }
+    Object? lastError;
+    for (final addr in addresses) {
+      try {
+        return await Socket.startConnect(addr, port);
+      } catch (e) {
+        lastError = e;
+      }
+    }
+    throw SocketException('IPv4 连接全部失败: $host ($lastError)');
+  }
+
   static (IOHttpClientAdapter, ConnectionManager?) _createPool() {
     final bool enableSystemProxy;
     late final String systemProxyHost;
@@ -149,11 +183,13 @@ class Request {
           ? () => HttpClient()
               ..idleTimeout = const Duration(seconds: 15)
               ..autoUncompress = false
+              ..connectionFactory = _ipv4Connection
               ..findProxy = ((_) => 'PROXY $systemProxyHost:$systemProxyPort')
               ..badCertificateCallback = (cert, host, port) => true
           : () => HttpClient()
               ..idleTimeout = const Duration(seconds: 15)
-              ..autoUncompress = false, // Http2Adapter没有自动解压, 统一行为
+              ..autoUncompress = false // Http2Adapter没有自动解压, 统一行为
+              ..connectionFactory = _ipv4Connection,
     );
 
     final connectionManager = _enableHttp2
@@ -197,15 +233,29 @@ class Request {
   /*
    * config it and create
    */
+
+  static void _netLog(String line) {
+    try {
+      final f = File(
+        '${Directory.systemTemp.path}\\vella_net.log',
+      );
+      f.writeAsStringSync(
+        '${DateTime.now().toIso8601String()} $line\n',
+        mode: FileMode.append,
+        flush: true,
+      );
+    } catch (_) {}
+  }
   Request._internal() {
     //BaseOptions、Options、RequestOptions 都可以配置参数，优先级别依次递增，且可以根据优先级别覆盖参数
     BaseOptions options = BaseOptions(
       //请求基地址,可以包含子路径
       baseUrl: HttpString.apiBaseUrl,
       //连接服务器超时时间，单位是毫秒.
-      connectTimeout: const Duration(milliseconds: 10000),
+      connectTimeout: const Duration(milliseconds: 15000),
       //响应流上前后两次接受到数据的间隔，单位为毫秒。
-      receiveTimeout: const Duration(milliseconds: 10000),
+      // B 站动态/历史这类接口偶尔要 8-10 秒，留一倍余量
+      receiveTimeout: const Duration(milliseconds: 20000),
       //Http请求头.
       headers: {
         'user-agent': 'Dart/3.6 (dart:io)', // Http2Adapter不会自动添加标头
@@ -227,6 +277,40 @@ class Request {
     if (Pref.retryCount != 0) {
       dio.interceptors.add(
         RetryInterceptor(dio, Pref.retryCount, Pref.retryDelay),
+      );
+    }
+
+    // 临时诊断：--dart-define=netlog=true 时把每个请求/错误写进 %TEMP%\vella_net.log
+    if (const bool.fromEnvironment('netlog')) {
+      dio.interceptors.insert(
+        0,
+        InterceptorsWrapper(
+          onRequest: (o, h) {
+            _netLog('REQ ${o.method} ${o.uri}');
+            h.next(o);
+          },
+          onError: (e, h) {
+            _netLog(
+              'ERR ${e.type} | ${e.message} | ${e.requestOptions.uri} | '
+              '${e.error ?? ''}',
+            );
+            h.next(e);
+          },
+          onResponse: (r, h) {
+            var body = '';
+            try {
+              final d = r.data;
+              if (d is Map || d is List) {
+                body = d.toString();
+              } else if (d != null) {
+                body = d.toString();
+              }
+              if (body.length > 160) body = body.substring(0, 160);
+            } catch (_) {}
+            _netLog('RES ${r.statusCode} ${r.requestOptions.uri} :: $body');
+            h.next(r);
+          },
+        ),
       );
     }
 
